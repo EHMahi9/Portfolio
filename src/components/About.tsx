@@ -4,21 +4,21 @@ export const About: React.FC = () => {
   const focusAreas = [
     {
       num: '01',
-      title: 'Full-Stack Web',
+      title: 'AI Systems & EvalOps',
       description:
-        'Building modular frontends in Next.js and React with TypeScript, connecting them to structured backends.'
+        'Engineering deterministic RAG pipelines, out-of-corpus safety gates, and closed-loop multi-agent verification suites.'
     },
     {
       num: '02',
-      title: 'Data Modeling & MongoDB',
+      title: 'Production Rescue & APIs',
       description:
-        'Structuring document schemas in MongoDB, managing query performance, and ensuring consistent data persistence.'
+        'Debugging broken Next.js, FastAPI, PostgreSQL, and Node.js systems—fixing auth, webhooks, CORS, and deployment bottlenecks.'
     },
     {
       num: '03',
-      title: 'Defensive Engineering',
+      title: 'Defensive & Edge Architecture',
       description:
-        'Learning Express backend design with an emphasis on role-based authorization, input validation, and secure authentication.'
+        'Building zero-cost or sub-512MB cloud deployments, strict PathGuard sandboxing, and automated test-backed deliverables.'
     }
   ];
 
@@ -28,22 +28,20 @@ export const About: React.FC = () => {
         {/* Sticky Section Intro */}
         <div className="section-intro">
           <p className="eyebrow">About me</p>
-          <h2 id="about-title">I want to know how systems work from the ground up.</h2>
+          <h2 id="about-title">I engineer systems that prove they work before they ship.</h2>
         </div>
 
         {/* Biography Content & Focus Cards */}
         <div className="content-stack">
           <p>
-            I am Ebnul Hasan Mahi, a second-year Software Engineering student at Daffodil International
-            University combining hands-on web development with strong computer science fundamentals.
-            I ground my practical application work in core engineering principles—from
-            object-oriented programming in Java and memory concepts in C, to clean full-stack architecture.
+            I am Ebnul Hasan Mahi, a Software Engineering undergraduate at Daffodil International
+            University specializing in full-stack TypeScript/Python architecture, multi-agent workflow
+            verification, and reliable production engineering.
           </p>
           <p>
-            I approach full-stack engineering with an emphasis on defensive coding and software reliability.
-            Working with TypeScript, Next.js, React, and MongoDB, and expanding into Express backends,
-            I focus on role authorization, clean data validation, and predictable error handling, believing
-            that good software must be dependable under unexpected user input and edge cases.
+            Instead of shipping untested prototypes, I build automated verification harnesses, strict
+            input/path guardrails, and evidence-grounded AI retrieval pipelines—combining fast iteration
+            with repeatable pytest and Vitest proof suites.
           </p>
           <p>
             Outside of programming, I am a passionate football enthusiast and an avid gamer. 

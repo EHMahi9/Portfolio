@@ -1094,6 +1094,7 @@ dd {
 .project-showcase,
 #about,
 #skills,
+#services,
 #process,
 #education,
 #contact {
@@ -1557,6 +1558,7 @@ html[data-theme="light"] .project-showcase.is-flagship .browser-mockup {
 }
 
 .form-row input,
+.form-row select,
 .form-row textarea {
     width: 100%;
     border: 1px solid var(--line);
@@ -1574,6 +1576,7 @@ html[data-theme="light"] .project-showcase.is-flagship .browser-mockup {
 
 /* Dynamic Outline Glow on Form Inputs */
 .form-row input:focus,
+.form-row select:focus,
 .form-row textarea:focus {
     border-color: var(--accent);
     background: var(--control-hover);

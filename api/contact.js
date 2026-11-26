@@ -30,7 +30,7 @@ module.exports = async (request, response) => {
         }
     }
 
-    const { name, email, subject, message } = payload || {};
+    const { name, email, subject, message, serviceTier, projectUrl } = payload || {};
 
     // 1. Honeypot check: reject bots filling hidden fields
     if (payload?.website) {
@@ -51,7 +51,17 @@ module.exports = async (request, response) => {
     const cleanName = name.replace(/[\r\n]+/g, " ").trim();
     const cleanEmail = email.replace(/[\r\n]+/g, " ").trim();
     const cleanSubject = subject.replace(/[\r\n]+/g, " ").trim();
+    const cleanServiceTier = typeof serviceTier === "string"
+        ? serviceTier.replace(/[\r\n]+/g, " ").trim().slice(0, 120)
+        : "General Inquiry";
+    const cleanProjectUrl = typeof projectUrl === "string"
+        ? projectUrl.replace(/[\r\n]+/g, " ").trim().slice(0, 300)
+        : "";
     const cleanMessage = message.trim();
+
+    if (cleanProjectUrl && !/^https?:\/\/\S+$/i.test(cleanProjectUrl)) {
+        return response.status(400).json({ error: "Project URL must start with http:// or https://." });
+    }
 
     // 5. Length & format bounds
     if (cleanName.length < 2 || cleanName.length > 100) {
@@ -71,10 +81,13 @@ module.exports = async (request, response) => {
     }
 
     const resendApiKey = process.env.RESEND_API_KEY;
-    if (!resendApiKey) {
-        console.error("Missing RESEND_API_KEY environment variable.");
+    const telegramBotToken = process.env.TELEGRAM_BOT_TOKEN;
+    const telegramChatId = process.env.TELEGRAM_CHAT_ID;
+
+    if (!resendApiKey && !(telegramBotToken && telegramChatId)) {
+        console.error("Missing both RESEND_API_KEY and Telegram lead webhook credentials.");
         return response.status(502).json({
-            error: "Email delivery service is currently unconfigured. Please use direct email."
+            error: "Lead notification service is currently unconfigured. Please use direct email or WhatsApp."
         });
     }
 
@@ -83,61 +96,87 @@ module.exports = async (request, response) => {
 
     // Plain text email body with provenance details
     const textBody = [
-        `New message received via ebnulhasanmahi.me portfolio contact form`,
+        `New lead received via ebnulhasanmahi.me`,
         `--------------------------------------------------`,
+        `Tier:    ${cleanServiceTier || "General Inquiry"}`,
         `From:    ${cleanName}`,
         `Email:   ${cleanEmail}`,
         `Subject: ${cleanSubject}`,
+        cleanProjectUrl ? `URL:     ${cleanProjectUrl}` : null,
         `IP:      ${getClientIp(request)}`,
         `Date:    ${new Date().toISOString()}`,
         `--------------------------------------------------`,
         `Message:`,
         cleanMessage
-    ].join("\n");
+    ].filter(Boolean).join("\n");
 
-    // 6. Send through Resend with 8-second request timeout
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-    try {
-        const resendResponse = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${resendApiKey}`,
-                "Content-Type": "application/json"
-            },
-            signal: controller.signal,
-            body: JSON.stringify({
-                from: fromEmail,
-                to: [receiverEmail],
-                reply_to: cleanEmail,
-                subject: `[Portfolio] ${cleanSubject} from ${cleanName}`,
-                text: textBody
-            })
-        });
-
-        clearTimeout(timeoutId);
-
-        if (!resendResponse.ok) {
-            const errData = await resendResponse.text();
-            console.error("Resend API returned error:", resendResponse.status, errData);
-            return response.status(502).json({
-                error: "Unable to deliver message right now. Please use the direct email link below."
+    const deliverViaTelegram = async () => {
+        if (!telegramBotToken || !telegramChatId) return false;
+        const tgController = new AbortController();
+        const tgTimer = setTimeout(() => tgController.abort(), 5000);
+        try {
+            const tgRes = await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                signal: tgController.signal,
+                body: JSON.stringify({
+                    chat_id: telegramChatId,
+                    text: textBody.slice(0, 3900)
+                })
             });
+            return tgRes.ok;
+        } catch (err) {
+            console.error("Telegram delivery error:", err.message);
+            return false;
+        } finally {
+            clearTimeout(tgTimer);
         }
+    };
 
+    const deliverViaResend = async () => {
+        if (!resendApiKey) return { ok: false, skipped: true };
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        try {
+            const resendResponse = await fetch("https://api.resend.com/emails", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${resendApiKey}`,
+                    "Content-Type": "application/json"
+                },
+                signal: controller.signal,
+                body: JSON.stringify({
+                    from: fromEmail,
+                    to: [receiverEmail],
+                    reply_to: cleanEmail,
+                    subject: `[Lead: ${cleanServiceTier}] ${cleanSubject} — ${cleanName}`,
+                    text: textBody
+                })
+            });
+            if (!resendResponse.ok) {
+                const errData = await resendResponse.text();
+                console.error("Resend API returned error:", resendResponse.status, errData);
+                return { ok: false, skipped: false };
+            }
+            return { ok: true, skipped: false };
+        } catch (err) {
+            console.error("Resend delivery failure:", err.name === "AbortError" ? "Timeout after 8s" : err.message);
+            return { ok: false, skipped: false };
+        } finally {
+            clearTimeout(timeoutId);
+        }
+    };
+
+    const [resendResult, telegramOk] = await Promise.all([deliverViaResend(), deliverViaTelegram()]);
+
+    if (resendResult.ok || telegramOk) {
         return response.status(200).json({
             success: true,
-            message: "Thanks — your message has been received."
-        });
-    } catch (err) {
-        clearTimeout(timeoutId);
-        const isTimeout = err.name === "AbortError";
-        console.error("Delivery failure:", isTimeout ? "Request timed out after 8s" : err.message);
-        return response.status(502).json({
-            error: isTimeout
-                ? "Delivery timed out. Please contact directly via email."
-                : "Email delivery failed. Please use direct email below."
+            message: "Thanks — your inquiry has been received. Expect a response within a few hours."
         });
     }
+
+    return response.status(502).json({
+        error: "Unable to deliver message right now. Please use the direct email or WhatsApp link."
+    });
 };

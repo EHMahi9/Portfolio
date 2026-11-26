@@ -15,56 +15,56 @@ export const Skills: React.FC = () => {
         <div className="skill-grid">
           {/* Card 1: Core Full-Stack Web (Wide) */}
           <article className="skill-card wide" data-tilt>
-            <p className="card-kicker">Core Full-Stack Web</p>
-            <h3>Next.js &amp; React frontends with TypeScript</h3>
+            <p className="card-kicker">Core Full-Stack &amp; AI Systems</p>
+            <h3>Next.js, React &amp; FastAPI systems built for production</h3>
             <p>
-              Building responsive, accessible web applications with TypeScript, Next.js, and React,
-              connected to structured MongoDB persistence and expanding into Express backends.
+              End-to-end TypeScript and Python systems combining clean interfaces, hardened backend APIs,
+              hybrid RAG retrieval, and automated verification harnesses.
             </p>
             <div className="tag-list">
               <span>TypeScript</span>
               <span>Next.js</span>
               <span>React</span>
-              <span>MongoDB</span>
-              <span>Express (In Progress)</span>
+              <span>FastAPI</span>
+              <span>Node.js / Express</span>
               <span>Tailwind CSS</span>
             </div>
           </article>
 
           {/* Card 2: Database & Persistence */}
           <article className="skill-card" data-tilt>
-            <p className="card-kicker">Database &amp; Persistence</p>
-            <h3>Structured data models &amp; MongoDB schemas</h3>
+            <p className="card-kicker">Data, Search &amp; Infrastructure</p>
+            <h3>Relational schemas, Docker &amp; retrieval pipelines</h3>
             <div className="tag-list">
-              <span>MongoDB</span>
-              <span>Mongoose</span>
-              <span>MySQL</span>
               <span>PostgreSQL</span>
+              <span>MySQL</span>
+              <span>MongoDB</span>
+              <span>Docker</span>
+              <span>ONNX / E5 RAG</span>
             </div>
           </article>
 
           {/* Card 3: Defensive Engineering */}
           <article className="skill-card" data-tilt>
-            <p className="card-kicker">Defensive Engineering</p>
-            <h3>Role-based access &amp; API validation</h3>
+            <p className="card-kicker">Verification &amp; Guardrails</p>
+            <h3>Automated testing, RBAC &amp; safety gates</h3>
             <div className="tag-list">
+              <span>pytest / Vitest</span>
               <span>Role-Based Access</span>
-              <span>Input Validation</span>
-              <span>JWT</span>
-              <span>REST APIs</span>
+              <span>JWT &amp; Validation</span>
+              <span>AI EvalOps</span>
             </div>
           </article>
 
-          {/* Card 4: Computer Science Foundations */}
+          {/* Card 4: Native & Multi-Platform */}
           <article className="skill-card" data-tilt>
-            <p className="card-kicker">Computer Science Foundations</p>
-            <h3>Core programming fundamentals</h3>
+            <p className="card-kicker">Desktop, Mobile &amp; Automation</p>
+            <h3>Cross-platform tooling &amp; low-level logic</h3>
             <div className="tag-list">
-              <span>Data Structures</span>
-              <span>Algorithms</span>
-              <span>OOP</span>
-              <span>Java</span>
-              <span>C/C++</span>
+              <span>Electron / Tauri</span>
+              <span>Python</span>
+              <span>Java / Spring Boot</span>
+              <span>Kotlin / ADB</span>
               <span>Git</span>
             </div>
           </article>

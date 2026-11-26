@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
+import { OfferLadder } from './components/OfferLadder';
 import { Process } from './components/Process';
 import { Education } from './components/Education';
 import { Contact } from './components/Contact';
@@ -57,7 +58,7 @@ export const App: React.FC = () => {
     } else if (isResume) {
       document.title = 'Resume | Ebnul Hasan Mahi';
     } else {
-      document.title = 'Ebnul Hasan Mahi — Full-Stack Developer';
+      document.title = 'Ebnul Hasan Mahi — AI Systems & Full-Stack Engineer';
     }
   }, [currentPath, isCaseStudy, isResume]);
 
@@ -194,6 +195,7 @@ export const App: React.FC = () => {
             <About />
             <Skills />
             <Projects />
+            <OfferLadder />
             <Process />
             <Education />
             <Contact />

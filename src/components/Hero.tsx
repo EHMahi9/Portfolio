@@ -66,7 +66,11 @@ export const Hero: React.FC = () => {
   }, [triggerDecryption]);
 
   // 2. Rotating Role Title every 2.8 seconds
-  const roles = ['Full-Stack Developer', 'Frontend & Web Developer', 'Software Engineering Student'];
+  const roles = [
+    'AI Systems & Reliability Engineer',
+    'Full-Stack Rescue Specialist (Next.js / FastAPI)',
+    'Software Systems Architect'
+  ];
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -99,7 +103,7 @@ export const Hero: React.FC = () => {
 
           <p className="hero-eyebrow">
             <span className="hero-eyebrow-dot" aria-hidden="true"></span>
-            SOFTWARE ENGINEERING STUDENT
+            AVAILABLE FOR SPRINT RESCUES, AI EVALOPS &amp; B2B SYSTEMS
           </p>
 
           <h1
@@ -145,24 +149,24 @@ export const Hero: React.FC = () => {
           </h2>
 
           <p className="hero-lead">
-            Software engineering student building structured web applications with TypeScript, Next.js,
-            React, and MongoDB, learning Express backends with an emphasis on role authorization and defensive coding.
+            I engineer, audit, and rescue production Next.js, FastAPI, and AI retrieval systems—combining
+            automated test harnesses, zero-hallucination RAG guardrails, and sub-512MB cloud optimization.
           </p>
 
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">
-              Explore my work
+            <a className="button button-primary" href="#services">
+              Book 48h Rescue / Audit
+            </a>
+            <a className="button button-secondary" href="#projects">
+              Explore Systems
             </a>
             <a
-              className="button button-secondary"
+              className="button button-ghost"
               href="/resume"
               target="_blank"
               rel="noopener noreferrer"
             >
               Resume
-            </a>
-            <a className="button button-ghost" href="#contact">
-              Contact me
             </a>
           </div>
 
@@ -218,21 +222,21 @@ export const Hero: React.FC = () => {
             </div>
 
             <h3 className="hero-card-title">
-              Structured web applications, defensive coding, and backend architecture.
+              AI verification harnesses, multi-agent pipelines, and production web rescues.
             </h3>
 
             <dl className="signal-list">
               <div>
                 <dt>Core Stack</dt>
-                <dd>TypeScript, Next.js, React, MongoDB, Express (In Progress)</dd>
+                <dd>TypeScript, Next.js, React, FastAPI (Python), PostgreSQL, Docker</dd>
               </div>
               <div>
-                <dt>Key Practices</dt>
-                <dd>Input Validation, Role-Based Access, Safe Data Schemas</dd>
+                <dt>Verification &amp; AI</dt>
+                <dd>Automated Test Harnesses, Hybrid RAG Guardrails, ONNX Optimization</dd>
               </div>
               <div>
-                <dt>Trajectory</dt>
-                <dd>Reliable web systems, secure API services, resilient databases</dd>
+                <dt>Delivery Focus</dt>
+                <dd>48h Production Rescues, AI EvalOps Audits &amp; Turnkey B2B Systems</dd>
               </div>
             </dl>
           </div>

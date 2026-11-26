@@ -153,9 +153,87 @@ export const projectsData: Project[] = [
       'Containerizing full-stack Python/FastAPI backend and React frontend with multi-stage Docker builds.'
     ],
     futurePlans: [
-      'Automated AI-assisted roster generation using Constraint Satisfaction Problem (CSP) solvers.',
-      'Push notification alerts via WebSockets for urgent shift swap requests and coverage.',
-      'Exporting monthly departmental roster schedules directly to PDF, Excel, and Google Calendar.'
+      'Multi-clinic white-label tenant management with per-department templates.',
+      'Automated WhatsApp and SMS shift swap confirmations for emergency coverage.',
+      'Recurring fairness audit history and Google Calendar / iCal sync.'
+    ]
+  },
+  {
+    id: 'proj-multi-ai-orchestrator',
+    demoVideoUrl: null,
+    deploymentStatus: 'local',
+    title: 'Multi-AI Autonomous Council',
+    category: 'AI Orchestration & Verification Cockpit',
+    badge: '133 Tests',
+    featured: true,
+    featuredLevel: 'featured',
+    role: 'Architect & Lead Engineer',
+    shortDescription:
+      'Electron + TypeScript desktop controller coordinating ChatGPT, Gemini, DeepSeek, and Claude in a blind cross-critique Council-MoA with closed-loop test verification.',
+    differentiator: 'SHA-256 gated closed-loop verification',
+    problem:
+      'Single-model AI coding agents hallucinate fixes and execute unverified shell commands without repeatable test proof or cross-model audit.',
+    solution:
+      'Built an isolated Electron desktop workstation with persistent Chromium session drivers, parallel fan-out + blind cross-critique synthesis, PathGuard boundary checks, and a 15-rule closed-loop review state machine.',
+    features: [
+      'Council-MoA pipeline: Parallel Fan-Out -> Blind Peer Critique -> Master Synthesis',
+      'Cross-framework DOM drivers for ProseMirror, Quill, and React synthetic inputs',
+      'Strict command allowlist, canonical realpath PathGuard, and SHA-256 approval gates',
+      '133/133 automated unit tests verifying state machine, IPC security, and DOM submission'
+    ],
+    technologies: ['Electron', 'TypeScript', 'React 19', 'Node.js', 'MCP Bridge', 'Security'],
+    image: '/assets/images/optimized/multi-ai-orchestrator.svg',
+    imageAlt: 'Multi-AI Autonomous Council desktop orchestration and verification test suite diagram',
+    browserUrl: 'local-desktop-workstation',
+    demoUrl: null,
+    githubUrl: 'https://github.com/EHMahi9/Multi-AI-Orchestrator',
+    isReversed: true,
+    challenges: [
+      'Reliably driving React synthetic inputs, Angular/Quill, and ProseMirror editors without brittle selectors.',
+      'Preventing untrusted LLM-proposed shell commands via strict tokenization, allowlists, and canonical path walls.',
+      'Engineering bounded 3-iteration self-correction using real test stderr/exit-code evidence and Git diffs.'
+    ],
+    futurePlans: [
+      'Packaged forensic codebase auditing CLI for public SaaS repositories.',
+      'Automated GitHub PR review runner generating reproducible verification dossiers.'
+    ]
+  },
+  {
+    id: 'proj-studypdf',
+    demoVideoUrl: null,
+    deploymentStatus: 'local',
+    title: 'StudyPDF',
+    category: 'Client-Side Document & Exam Engine',
+    badge: '53 Tests',
+    role: 'Creator & Frontend Systems Engineer',
+    shortDescription:
+      '100% client-side AI conversation-to-PDF and Active Recall Study Notes engine with KaTeX math, verbatim code blocks, and Bengali script shaping at $0 server cost.',
+    differentiator: 'Zero-backend vector PDF & Bengali shaping',
+    problem:
+      'Generic browser printouts and JS PDF libraries break LaTeX math, split code blocks across pages, and corrupt Bengali conjunct ligatures.',
+    solution:
+      'Benchmarked @react-pdf/renderer, jsPDF, and HTML/CSS Paged-Media empirically; built a deterministic AST normalizer, editable study-note extractor, DOMPurify sanitizer, and IndexedDB local history.',
+    features: [
+      'Dual export modes: Verbatim Faithful PDF & Active Recall Study Notes',
+      'Client-side KaTeX math rendering and HarfBuzz-shaped Bengali conjunct typography',
+      'Zero external AI API calls and zero server persistence (IndexedDB privacy)',
+      '53 automated unit and UI integration tests verified with Vitest'
+    ],
+    technologies: ['React 19', 'TypeScript', 'Vite', 'KaTeX', 'DOMPurify', 'Vitest'],
+    image: '/assets/images/optimized/studypdf-engine.svg',
+    imageAlt: 'StudyPDF dual-mode Markdown, KaTeX, and Bengali vector PDF layout engine preview',
+    browserUrl: 'studypdf.local',
+    demoUrl: null,
+    githubUrl: 'https://github.com/EHMahi9/StudyPDF',
+    isReversed: false,
+    challenges: [
+      'Diagnosing fontkit null xCoordinate crashes and unjoined Bengali ligatures in JavaScript PDF libraries.',
+      'Preserving exact code indentation and clean page-break boundaries across long study notes.',
+      'Designing deterministic heuristic takeaway/definition extraction without incurring LLM API costs.'
+    ],
+    futurePlans: [
+      'One-click Chrome extension directly inside ChatGPT, Gemini, and Claude web interfaces.',
+      'Bulk multi-thread compilation into printable exam revision books.'
     ]
   },
   {

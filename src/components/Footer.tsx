@@ -17,12 +17,13 @@ export const Footer: React.FC = () => {
               alt="EHM"
             />
           </a>
-          <p>Software Engineering Student and Full-Stack Developer.</p>
+          <p>AI Systems, Reliability &amp; Full-Stack Engineer — Dhaka, Bangladesh.</p>
         </div>
 
         {/* Footer Navigation Links */}
         <nav className="footer-links" aria-label="Footer links">
           <a href="#projects">Projects</a>
+          <a href="#services">Services</a>
           <a href="/resume" target="_blank" rel="noopener noreferrer">
             Resume
           </a>

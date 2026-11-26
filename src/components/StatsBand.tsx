@@ -2,10 +2,10 @@ import React from 'react';
 
 export const StatsBand: React.FC = () => {
   const stats = [
-    { count: '6', label: 'Featured projects' },
-    { count: '5', label: 'Live full-stack deployments' },
-    { count: '10+', label: 'Technologies practiced' },
-    { count: '100%', label: 'Built around real coursework and products' }
+    { count: '6', label: 'Flagship systems' },
+    { count: '186+', label: 'Automated tests passing' },
+    { count: '48h', label: 'Rescue turnaround SLA' },
+    { count: '$0', label: 'Cloud-bloat overhead' }
   ];
 
   return (
