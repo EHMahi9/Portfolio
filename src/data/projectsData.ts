@@ -24,9 +24,14 @@ export const projectsData: Project[] = [
       'PostgreSQL relational data model with role-based staff dashboards and leave workflows'
     ],
     technologies: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker'],
-    image: '/assets/images/optimized/roster-analytics.webp',
-    imageAlt: 'Hospital Doctor Duty Roster command center analytics, workload distribution, and duty mix overview',
+    image: '/assets/images/optimized/roster-login.webp',
+    imageAlt: 'Hospital Doctor Duty Roster portal authentication and Bangladesh hospital scheduling overview',
     screenshots: [
+      {
+        src: '/assets/images/optimized/roster-login.webp',
+        alt: 'Hospital Doctor Duty Roster portal authentication and Bangladesh hospital scheduling overview',
+        label: 'Portal Login'
+      },
       {
         src: '/assets/images/optimized/roster-analytics.webp',
         alt: 'Hospital Doctor Duty Roster command center analytics and duty mix workload distribution',
