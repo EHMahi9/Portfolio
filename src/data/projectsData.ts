@@ -161,7 +161,7 @@ export const projectsData: Project[] = [
         label: 'Developer Cockpit'
       }
     ],
-    browserUrl: 'local-desktop-workstation',
+    browserUrl: 'Desktop App',
     demoUrl: null,
     githubUrl: 'https://github.com/EHMahi9/Multi-AI-Orchestrator',
     isReversed: false,
