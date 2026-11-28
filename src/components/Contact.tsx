@@ -1,12 +1,33 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 // Single source of truth for direct fallback contact email
 const FALLBACK_EMAIL = 'ebnulhasanmahi001@gmail.com';
+const TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: 'light' | 'dark' | 'auto';
+          callback: (token: string) => void;
+          'expired-callback'?: () => void;
+          'error-callback'?: () => void;
+        }
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
 
 const SERVICE_TIER_OPTIONS = [
   'General Inquiry',
-  '48h Vibe-Code Rescue ($250-$550)',
-  'AI RAG & EvalOps Audit ($500-$1,200)',
+  'Full-Time / Junior Engineer Role',
+  'Web App & Launch Sprint ($250-$550)',
+  'AI Workflow & RAG Tooling ($450-$1,000)',
   'Hospital Roster B2B Setup (BDT 20k-35k)'
 ] as const;
 
@@ -21,17 +42,91 @@ export const Contact: React.FC = () => {
     website: '' // Honeypot field
   });
 
+  const [challengeToken, setChallengeToken] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [statusMessage, setStatusMessage] = useState('');
   const [isErrorStatus, setIsErrorStatus] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Listen for offer selection events dispatched by OfferLadder
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | undefined>(undefined);
+
+  const fetchChallenge = useCallback(async () => {
+    try {
+      const res = await fetch('/api/contact?challenge=1', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data?.challengeToken === 'string') {
+        setChallengeToken(data.challengeToken);
+      }
+    } catch {
+      // Static preview or offline mode without API endpoints mounted
+    }
+  }, []);
+
+  useEffect(() => {
+    void fetchChallenge();
+  }, [fetchChallenge]);
+
+  // Load and render Cloudflare Turnstile only when VITE_TURNSTILE_SITE_KEY is configured
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return;
+
+    const mountWidget = () => {
+      if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) {
+        return;
+      }
+      const currentTheme =
+        document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: currentTheme,
+        callback: (token) => setTurnstileToken(token),
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken('')
+      });
+    };
+
+    if (window.turnstile) {
+      mountWidget();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>(
+        'script[data-turnstile-script="true"]'
+      );
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.setAttribute('data-turnstile-script', 'true');
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', mountWidget);
+      return () => {
+        script?.removeEventListener('load', mountWidget);
+        if (turnstileWidgetIdRef.current && window.turnstile) {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+          turnstileWidgetIdRef.current = undefined;
+        }
+      };
+    }
+
+    return () => {
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = undefined;
+      }
+    };
+  }, []);
+
+  // Listen for offer selection events dispatched by OfferLadder & RiskSnapshot
   useEffect(() => {
     const handleOfferSelect = (event: Event) => {
       const customEvent = event as CustomEvent<{
         subject?: string;
         serviceTier?: string;
+        projectUrl?: string;
         message?: string;
       }>;
       const detail = customEvent.detail;
@@ -39,6 +134,7 @@ export const Contact: React.FC = () => {
       setFormData((prev) => ({
         ...prev,
         serviceTier: detail.serviceTier || prev.serviceTier,
+        projectUrl: detail.projectUrl ?? prev.projectUrl,
         subject: detail.subject || prev.subject,
         message: detail.message || prev.message
       }));
@@ -109,6 +205,12 @@ export const Contact: React.FC = () => {
       return;
     }
 
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setIsErrorStatus(true);
+      setStatusMessage('Please complete the human verification check below.');
+      return;
+    }
+
     setIsSubmitting(true);
     setIsErrorStatus(false);
     setStatusMessage('Sending your message...');
@@ -117,12 +219,22 @@ export const Contact: React.FC = () => {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          challengeToken,
+          turnstileToken
+        })
       });
 
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
+        if (
+          typeof result?.error === 'string' &&
+          result.error.toLowerCase().includes('expired')
+        ) {
+          void fetchChallenge();
+        }
         throw new Error(result.error || 'Unable to send your message right now.');
       }
 
@@ -138,6 +250,7 @@ export const Contact: React.FC = () => {
         website: ''
       });
       setErrors({});
+      void fetchChallenge();
     } catch (err: unknown) {
       setIsErrorStatus(true);
       if (err instanceof Error) {
@@ -146,6 +259,10 @@ export const Contact: React.FC = () => {
         setStatusMessage('Unable to send your message right now.');
       }
     } finally {
+      if (TURNSTILE_SITE_KEY && turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+        setTurnstileToken('');
+      }
       setIsSubmitting(false);
     }
   };
@@ -163,10 +280,10 @@ export const Contact: React.FC = () => {
       <div className="container contact-grid">
         <div className="contact-copy">
           <p className="eyebrow">Contact</p>
-          <h2 id="contact-title">Book a 48h rescue, AI audit, or B2B deployment.</h2>
+          <h2 id="contact-title">Discuss an engineering role, B2B setup, or scoped build.</h2>
           <p>
-            Share your repository link, staging URL, or clinic requirements. Every sprint includes
-            working fixes, automated regression checks, and a clear technical verification report.
+            Hiring for a Junior Full-Stack / AI Systems role, deploying the Hospital Duty Roster
+            for your clinic, or scoping a web sprint? Share your brief or repo below.
           </p>
 
           <div className="contact-methods">
@@ -324,9 +441,19 @@ export const Contact: React.FC = () => {
             </small>
           </div>
 
+          {TURNSTILE_SITE_KEY && (
+            <div className="form-row contact-turnstile-row">
+              <div ref={turnstileContainerRef} className="contact-turnstile" />
+            </div>
+          )}
+
           <button className="button button-primary" type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Sending...' : 'Send message'}
           </button>
+
+          <p className="contact-security-note">
+            Protected with timing challenge, rate limiting, and duplicate spam filtering.
+          </p>
 
           {statusMessage && (
             <div

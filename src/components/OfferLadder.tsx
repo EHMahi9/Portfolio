@@ -18,45 +18,45 @@ interface OfferTier {
 
 const OFFER_TIERS: OfferTier[] = [
   {
-    id: 'offer-rescue',
-    badge: 'Fastest Turnaround',
-    title: '48h Vibe-Code & Production Rescue',
+    id: 'offer-mvp',
+    badge: 'Fixed Scope',
+    title: 'Web App MVP & Launch Polish Sprint',
     price: '$250 – $550',
-    timeline: '24–48 Hours',
-    target: 'Founders stuck at 80% on Cursor, Bolt, Lovable, or Next.js/FastAPI MVPs.',
+    timeline: '3–7 Days',
+    target: 'Founders & small businesses needing clean dashboards, UI/responsive fixes, or form/header hardening (scoped after reviewing your brief or repo).',
     deliverables: [
-      'Resolve broken auth, CORS, payment webhooks, or DB migrations',
-      'Harden API route validation, rate limits, and secret hygiene',
-      'Add automated smoke/regression tests + live deployment check',
-      'Deliver a written Verification Dossier with diff proof'
+      'Clean responsive Next.js, React, or FastAPI interfaces and REST APIs',
+      'Form anti-spam, CORS, CSP headers, and input/URL security hardening',
+      'CSV/PDF exports, role-based views, and clean PostgreSQL/MongoDB CRUD',
+      'Automated smoke/unit tests + live Vercel deployment check'
     ],
-    stack: ['Next.js', 'React', 'FastAPI', 'PostgreSQL', 'Stripe/Auth'],
-    ctaLabel: 'Book 48h Rescue',
-    subject: '48h Production Rescue Inquiry',
-    serviceTier: '48h Vibe-Code Rescue ($250-$550)',
+    stack: ['Next.js', 'React', 'FastAPI', 'PostgreSQL', 'Vitest / pytest'],
+    ctaLabel: 'Request MVP / Sprint Quote',
+    subject: 'Web App & Launch Sprint Inquiry',
+    serviceTier: 'Web App & Launch Sprint ($250-$550)',
     starterMessage:
-      'Hi Mahi, here is our repo/staging URL and the exact blocker we need rescued in 48 hours:\n\n1. Current stack:\n2. Failing flow / error:\n3. Target deadline:',
+      'Hi Mahi, here is our project brief / repo URL for a scoped build or launch cleanup:\n\n1. Current stack or requirements:\n2. Key deliverables needed:\n3. Target timeline:',
     highlighted: true
   },
   {
     id: 'offer-evalops',
-    badge: 'High Reliability',
-    title: 'AI RAG Hallucination & Safety Audit',
-    price: '$500 – $1,200',
-    timeline: '3–5 Days',
-    target: 'AI SaaS teams, edtech, or health/legal bots leaking ungrounded answers.',
+    badge: 'AI & Automation',
+    title: 'AI Workflow, Document & RAG Tooling',
+    price: '$450 – $1,000',
+    timeline: '4–7 Days',
+    target: 'Teams needing zero-bloat Markdown/PDF engines, structured retrieval workflows, or automated verification suites.',
     deliverables: [
-      'Adversarial & out-of-corpus benchmark suite (Recall@K, MRR, abstention)',
-      'Deterministic citation verification & prompt/routing guardrails',
-      'Memory & API cost reduction (ONNX / hybrid sparse-dense tuning)',
-      'Executive benchmark report with reproducible pytest/Vitest suite'
+      'Deterministic RAG retrieval & out-of-scope safety guardrails',
+      'Client-side Markdown/KaTeX/Bengali PDF pipelines at $0 server cost',
+      'Structured evaluation test suites and latency/memory optimization',
+      'Clean engineering handoff report with reproducible tests'
     ],
-    stack: ['Python', 'RAG', 'Cross-Encoder', 'ONNX', 'EvalOps'],
-    ctaLabel: 'Request AI Audit',
-    subject: 'AI RAG & Guardrail Audit Inquiry',
-    serviceTier: 'AI RAG & EvalOps Audit ($500-$1,200)',
+    stack: ['Python', 'RAG', 'TypeScript', 'KaTeX / PDF', 'EvalOps'],
+    ctaLabel: 'Discuss AI Tooling',
+    subject: 'AI Workflow & RAG Tooling Inquiry',
+    serviceTier: 'AI Workflow & RAG Tooling ($450-$1,000)',
     starterMessage:
-      'Hi Mahi, we want to audit and harden our RAG / AI pipeline:\n\n1. Current LLM/vector stack:\n2. Hallucination or latency issue:\n3. Corpus language(s):'
+      'Hi Mahi, we want to build or evaluate an AI / document workflow:\n\n1. Use case & stack:\n2. Target document or query types:\n3. Desired timeline:'
   },
   {
     id: 'offer-clinic',
@@ -102,11 +102,11 @@ export const OfferLadder: React.FC = () => {
     <section className="section-pad soft-section" id="services" aria-labelledby="services-title">
       <div className="container">
         <div className="section-heading">
-          <p className="eyebrow">Productized Engineering</p>
-          <h2 id="services-title">Fixed-scope systems &amp; rapid production rescues.</h2>
+          <p className="eyebrow">Services &amp; B2B Systems</p>
+          <h2 id="services-title">Fixed-scope web builds &amp; turnkey B2B software.</h2>
           <p>
-            No vague hourly billing. Every engagement ships with working code, automated verification
-            checks, and a formal technical proof dossier.
+            No vague retainers. Every engagement starts with clear written scope reviewed upfront,
+            ships with working code, and includes automated test checks.
           </p>
         </div>
 

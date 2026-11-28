@@ -8,15 +8,15 @@ export const Projects: React.FC = () => {
       <div className="container">
         {/* Section Heading */}
         <div className="section-heading projects-heading">
-          <p className="eyebrow">Selected work</p>
-          <h2 id="projects-title">Projects presented like products.</h2>
+          <p className="eyebrow">Top 3 Flagship Systems</p>
+          <h2 id="projects-title">Focused proof built like real products.</h2>
           <p>
-            Focused software applications highlighting systems architecture, data models,
-            and real-world utility.
+            Three core engineering systems spanning healthcare scheduling SaaS, deterministic RAG
+            clinical safety, and guarded multi-model automation.
           </p>
         </div>
 
-        {/* Primary Project Showcase Stack (01 to 06) */}
+        {/* Primary Project Showcase Stack (01 to 03) */}
         <div className="project-stack">
           {projectsData.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />

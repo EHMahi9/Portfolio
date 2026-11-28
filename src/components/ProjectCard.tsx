@@ -104,9 +104,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 fontSize: '0.75rem',
                 padding: '0.15rem 0.5rem',
                 borderRadius: '4px',
-                background: 'rgba(148, 163, 184, 0.12)',
-                color: 'var(--text-muted, #94a3b8)',
-                border: '1px solid rgba(148, 163, 184, 0.25)',
+                background: 'var(--control-bg)',
+                color: 'var(--muted)',
+                border: '1px solid var(--line)',
                 fontWeight: 500
               }}>
                 Runs locally

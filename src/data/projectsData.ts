@@ -1,12 +1,58 @@
 import { Project } from '../types/project';
 
 // Featured portfolio projects preserving exact details and copy
-// Curated 4-project production lineup:
-// 01. Dr. Md. Momenul Islam — FLAGSHIP
-// 02. NoboGhat
-// 03. Hospital Doctor Duty Roster
-// 04. HeliosTrack
+// Curated Top 3 flagship lineup:
+// 01. Hospital Doctor Duty Roster — LIVE FLAGSHIP
+// 02. Dr. Md. Momenul Islam Health Assistant — AI FLAGSHIP
+// 03. Multi-AI Autonomous Council — SYSTEMS & SECURITY FLAGSHIP
 export const projectsData: Project[] = [
+  {
+    id: 'proj-hospital-roster',
+    title: 'Hospital Doctor Duty Roster',
+    category: 'Healthcare scheduling',
+    badge: 'Live',
+    featured: true,
+    featuredLevel: 'flagship',
+    role: 'Full-stack developer',
+    shortDescription: 'Role-based healthcare scheduling platform with staff dashboards, conflict resolution, and persistent shift data.',
+    differentiator: 'Automated shift conflict detection',
+    problem: 'Manual duty planning creates avoidable conflicts, unclear availability, and slow schedule updates.',
+    solution: 'A role-based scheduling application with staff dashboards, leave workflows, clinic PDF/XLSX exports, replacement doctor suggestions, WhatsApp shift digests, and persistent shift data.',
+    features: [
+      'Constraint-based scheduling algorithm with fairness scoring and automated tests',
+      'White-label clinic PDF/XLSX exports, emergency replacement advisor & WhatsApp digest',
+      'PostgreSQL relational data model with role-based staff dashboards and leave workflows'
+    ],
+    technologies: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker'],
+    image: '/assets/images/optimized/roster-dashboard.webp',
+    imageAlt: 'Hospital Doctor Duty Roster interactive monthly calendar and shift assignment interface',
+    screenshots: [
+      {
+        src: '/assets/images/optimized/roster-dashboard.webp',
+        alt: 'Hospital Doctor Duty Roster interactive monthly calendar and shift assignment interface',
+        label: 'Monthly Roster'
+      },
+      {
+        src: '/assets/images/optimized/roster-analytics.webp',
+        alt: 'Hospital Doctor Duty Roster command center analytics and duty mix workload distribution',
+        label: 'Duty Analytics'
+      }
+    ],
+    browserUrl: 'hospital-doctor-duty-roster.vercel.app',
+    deploymentStatus: 'live',
+    demoUrl: 'https://hospital-doctor-duty-roster.vercel.app/',
+    githubUrl: 'https://github.com/EHMahi9/hospital-doctor-duty-roster',
+    isReversed: false,
+    challenges: [
+      'Designing conflict-free shift scheduling algorithms accounting for leave requests, emergency coverage, and fair shift distribution.',
+      'Enforcing role-based access control and persistent PostgreSQL database migrations for departmental staff data.',
+      'Containerizing full-stack Python/FastAPI backend and React frontend with multi-stage Docker builds.'
+    ],
+    futurePlans: [
+      'Multi-clinic white-label tenant management with per-department templates.',
+      'Recurring fairness audit history and Google Calendar / iCal sync.'
+    ]
+  },
   {
     id: 'proj-dr-momenul',
     title: 'Dr. Md. Momenul Islam Health Assistant',
@@ -53,7 +99,7 @@ export const projectsData: Project[] = [
     demoUrl: null,
     githubUrl: 'https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam',
     caseStudyUrl: '/projects/dr-momenul-islam',
-    isReversed: false,
+    isReversed: true,
     limitations: [
       'Medical knowledge base is limited to the active curated corpus',
       'NHS source passages are preserved in original English',
@@ -75,87 +121,6 @@ export const projectsData: Project[] = [
       'Expanding verified source governance to localized Bangladesh clinical guidance and hospital advisories.',
       'Quantizing embedding models (INT8/ONNX) to enable lightweight serverless inference under 512MB RAM.',
       'Adding voice speech-to-text queries in Bangla for non-literate community users.'
-    ]
-  },
-  {
-    id: 'proj-noboghat',
-    demoVideoUrl: null,
-    deploymentStatus: 'live',
-    title: 'NoboGhat',
-    category: 'Logistics & Booking',
-    badge: 'Live',
-    role: 'Full-stack developer',
-    shortDescription: 'Decoupled inland waterway logistics platform with live cargo capacity tracking and role-based booking.',
-    differentiator: 'Row-locked cargo capacity tracking',
-    problem: 'Inland waterway cargo transport suffers from manual booking, hidden pricing, and no real-time capacity tracking for small traders.',
-    solution: 'A decoupled architecture featuring a Next.js frontend and Spring Boot / MySQL backend for role-based boat management, route discovery, and capacity-aware cargo booking.',
-    features: [
-      'Database row locking on bookings to prevent overfilling boats',
-      'Role-based access control for Farmers, Boat Owners, and Admins',
-      'Bilingual interface (Bangla and English) with simulated payment workflows',
-      'Stateless JWT authentication with secure BCrypt password hashing'
-    ],
-    technologies: ['Next.js', 'React', 'Java', 'Spring Boot', 'MySQL', 'JWT'],
-    image: '/assets/images/optimized/noboghat-dashboard.webp',
-    imageAlt: 'NoboGhat inland waterway logistics platform dashboard',
-    browserUrl: 'noboghatbangladesh.vercel.app',
-    demoUrl: 'https://noboghatbangladesh.vercel.app/',
-    githubUrl: 'https://github.com/EHMahi9/NoboGhat-Bangladesh',
-    isReversed: true,
-    challenges: [
-      'Preventing race-condition cargo overbooking using pessimistic database hold locking across concurrent requests.',
-      'Enforcing strict multi-tenant isolation so farmers, traders, and boat operators cannot access each other\'s consignments.',
-      'Engineering a decoupled Next.js API Gateway that proxies and fails over to the Java/Spring Boot backend.'
-    ],
-    futurePlans: [
-      'Real-time vessel GPS tracking using AIS and IoT water telemetry.',
-      'Automated offline SMS waybill delivery notifications for remote ghats with low network connectivity.',
-      'Integrated river weather radar alerts for seasonal storm and monsoon warnings.'
-    ]
-  },
-  {
-    id: 'proj-hospital-roster',
-    title: 'Hospital Doctor Duty Roster',
-    category: 'Healthcare scheduling',
-    badge: 'Live',
-    role: 'Full-stack developer',
-    shortDescription: 'Role-based healthcare scheduling platform with staff dashboards, conflict resolution, and persistent shift data.',
-    differentiator: 'Automated shift conflict detection',
-    problem: 'Manual duty planning creates avoidable conflicts, unclear availability, and slow schedule updates.',
-    solution: 'A role-based scheduling application with staff dashboards, leave workflows, secure auth, and persistent shift data.',
-    features: [
-      'Constraint-based scheduling algorithm with fairness scoring and tests',
-      'Role-based staff dashboards and leave management workflows',
-      'PostgreSQL relational data model with automated test suite'
-    ],
-    technologies: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker'],
-    image: '/assets/images/optimized/roster-dashboard.webp',
-    imageAlt: 'Hospital Doctor Duty Roster interactive monthly calendar and shift assignment interface',
-    screenshots: [
-      {
-        src: '/assets/images/optimized/roster-dashboard.webp',
-        alt: 'Hospital Doctor Duty Roster interactive monthly calendar and shift assignment interface',
-        label: 'Monthly Roster'
-      },
-      {
-        src: '/assets/images/optimized/roster-analytics.webp',
-        alt: 'Hospital Doctor Duty Roster command center analytics and duty mix workload distribution',
-        label: 'Duty Analytics'
-      }
-    ],
-    browserUrl: 'hospital-doctor-duty-roster.vercel.app',
-    demoUrl: 'https://hospital-doctor-duty-roster.vercel.app/',
-    githubUrl: 'https://github.com/EHMahi9/hospital-doctor-duty-roster',
-    isReversed: false,
-    challenges: [
-      'Designing conflict-free shift scheduling algorithms accounting for leave requests, emergency coverage, and fair shift distribution.',
-      'Enforcing role-based access control and persistent PostgreSQL database migrations for departmental staff data.',
-      'Containerizing full-stack Python/FastAPI backend and React frontend with multi-stage Docker builds.'
-    ],
-    futurePlans: [
-      'Multi-clinic white-label tenant management with per-department templates.',
-      'Automated WhatsApp and SMS shift swap confirmations for emergency coverage.',
-      'Recurring fairness audit history and Google Calendar / iCal sync.'
     ]
   },
   {
@@ -182,12 +147,24 @@ export const projectsData: Project[] = [
       '133/133 automated unit tests verifying state machine, IPC security, and DOM submission'
     ],
     technologies: ['Electron', 'TypeScript', 'React 19', 'Node.js', 'MCP Bridge', 'Security'],
-    image: '/assets/images/optimized/multi-ai-orchestrator.svg',
-    imageAlt: 'Multi-AI Autonomous Council desktop orchestration and verification test suite diagram',
+    image: '/assets/images/optimized/multi-ai-cockpit.webp',
+    imageAlt: 'Multi-AI Autonomous Development Controller desktop cockpit with 4-AI Fast-Cast and consensus stream',
+    screenshots: [
+      {
+        src: '/assets/images/optimized/multi-ai-cockpit.webp',
+        alt: 'Multi-AI Autonomous Development Controller cockpit showing Mission Control, Consensus turns, and 4-AI Fast-Cast',
+        label: 'Developer Cockpit'
+      },
+      {
+        src: '/assets/images/optimized/multi-ai-council.webp',
+        alt: 'Multi-AI Council modern view showing 98% 4/4 consensus quorum synthesis and model status',
+        label: 'Modern Council'
+      }
+    ],
     browserUrl: 'local-desktop-workstation',
     demoUrl: null,
     githubUrl: 'https://github.com/EHMahi9/Multi-AI-Orchestrator',
-    isReversed: true,
+    isReversed: false,
     challenges: [
       'Reliably driving React synthetic inputs, Angular/Quill, and ProseMirror editors without brittle selectors.',
       'Preventing untrusted LLM-proposed shell commands via strict tokenization, allowlists, and canonical path walls.',
@@ -197,6 +174,39 @@ export const projectsData: Project[] = [
       'Packaged forensic codebase auditing CLI for public SaaS repositories.',
       'Automated GitHub PR review runner generating reproducible verification dossiers.'
     ]
+  }
+];
+
+// Keep active archive display empty so showcase stays strictly focused on Top 3 projects
+export const archivedProjects: Project[] = [];
+
+// Preserved supporting projects (unlisted from active Top 3 showcase)
+export const unlistedSupportingProjects: Project[] = [
+  {
+    id: 'proj-noboghat',
+    demoVideoUrl: null,
+    deploymentStatus: 'live',
+    title: 'NoboGhat',
+    category: 'Logistics & Booking',
+    badge: 'Live',
+    role: 'Full-stack developer',
+    shortDescription: 'Decoupled inland waterway logistics platform with live cargo capacity tracking and role-based booking.',
+    differentiator: 'Row-locked cargo capacity tracking',
+    problem: 'Inland waterway cargo transport suffers from manual booking, hidden pricing, and no real-time capacity tracking for small traders.',
+    solution: 'A decoupled architecture featuring a Next.js frontend and Spring Boot / MySQL backend for role-based boat management, route discovery, and capacity-aware cargo booking.',
+    features: [
+      'Database row locking on bookings to prevent overfilling boats',
+      'Role-based access control for Farmers, Boat Owners, and Admins',
+      'Bilingual interface (Bangla and English) with simulated payment workflows',
+      'Stateless JWT authentication with secure BCrypt password hashing'
+    ],
+    technologies: ['Next.js', 'React', 'Java', 'Spring Boot', 'MySQL', 'JWT'],
+    image: '/assets/images/optimized/noboghat-dashboard.webp',
+    imageAlt: 'NoboGhat inland waterway logistics platform dashboard',
+    browserUrl: 'noboghatbangladesh.vercel.app',
+    demoUrl: 'https://noboghatbangladesh.vercel.app/',
+    githubUrl: 'https://github.com/EHMahi9/NoboGhat-Bangladesh',
+    isReversed: true
   },
   {
     id: 'proj-studypdf',
@@ -220,21 +230,24 @@ export const projectsData: Project[] = [
       '53 automated unit and UI integration tests verified with Vitest'
     ],
     technologies: ['React 19', 'TypeScript', 'Vite', 'KaTeX', 'DOMPurify', 'Vitest'],
-    image: '/assets/images/optimized/studypdf-engine.svg',
-    imageAlt: 'StudyPDF dual-mode Markdown, KaTeX, and Bengali vector PDF layout engine preview',
+    image: '/assets/images/optimized/studypdf-workspace.webp',
+    imageAlt: 'StudyPDF Academic Workspace showing split Markdown editor, 4 export modes, and live KaTeX A4 preview',
+    screenshots: [
+      {
+        src: '/assets/images/optimized/studypdf-workspace.webp',
+        alt: 'StudyPDF Academic Workspace showing split Markdown editor and rendered KaTeX recurrence relation',
+        label: 'Academic Workspace'
+      },
+      {
+        src: '/assets/images/optimized/studypdf-bengali.webp',
+        alt: 'StudyPDF Bengali script shaping fidelity test rendering CS 402 mixed Bangla and KaTeX preview',
+        label: 'Bengali & KaTeX Fidelity'
+      }
+    ],
     browserUrl: 'studypdf.local',
     demoUrl: null,
     githubUrl: 'https://github.com/EHMahi9/StudyPDF',
-    isReversed: false,
-    challenges: [
-      'Diagnosing fontkit null xCoordinate crashes and unjoined Bengali ligatures in JavaScript PDF libraries.',
-      'Preserving exact code indentation and clean page-break boundaries across long study notes.',
-      'Designing deterministic heuristic takeaway/definition extraction without incurring LLM API costs.'
-    ],
-    futurePlans: [
-      'One-click Chrome extension directly inside ChatGPT, Gemini, and Claude web interfaces.',
-      'Bulk multi-thread compilation into printable exam revision books.'
-    ]
+    isReversed: false
   },
   {
     id: 'proj-heliostrack',
@@ -260,22 +273,9 @@ export const projectsData: Project[] = [
     browserUrl: 'helios-track-distributed-solar-moni.vercel.app',
     demoUrl: 'https://helios-track-distributed-solar-moni.vercel.app/',
     githubUrl: 'https://github.com/EHMahi9/HeliosTrack---Distributed-Solar-Monitoring-System',
-    isReversed: true,
-    challenges: [
-      'Streaming high-frequency WebSocket telemetry to Chart.js without UI memory leaks or frame rate stutters.',
-      'Simulating realistic IoT hardware sensor data (voltage, current, power) via background Node.js child processes.',
-      'Implementing automatic client-side reconnection and state resynchronization over unstable network connections.'
-    ],
-    futurePlans: [
-      'Machine learning time-series energy forecasting based on next-day meteorological weather forecasts.',
-      'Direct physical hardware integration via Modbus/RS485 inverter protocol adapters.',
-      'Automated Telegram and WhatsApp emergency alert notifications on critical voltage drop detection.'
-    ]
+    isReversed: true
   }
 ];
-
-// Preserved archive of PowerPulse BD (superseded by HeliosTrack)
-export const archivedProjects: Project[] = [];
 
 // Preserved reference (unlisted from active showcase)
 export const unlistedPowerPulse: Project = {

@@ -97,9 +97,10 @@ export const ResumePage: React.FC<ResumePageProps> = ({ onBackToPortfolio }) => 
           <section className="resume-section">
             <h2 className="resume-section-title">PROFESSIONAL SUMMARY</h2>
             <p className="resume-text">
-              Software engineering student (CGPA: 3.67) building structured web applications with TypeScript, Next.js, React, and MongoDB,
-              actively expanding backend capabilities in Express. Grounded in defensive engineering principles, role-based authorization,
-              and core computer science fundamentals. Committed to clean architecture, reliable fundamentals, and practical software design.
+              Software Engineering undergraduate (DIU, CGPA: 3.67) building production web applications,
+              role-based B2B scheduling systems, and AI workflow tooling with TypeScript, Next.js, React,
+              Express.js, and FastAPI. Focused on clean full-stack architecture, input/access security,
+              and automated test verification.
             </p>
           </section>
 
@@ -107,16 +108,35 @@ export const ResumePage: React.FC<ResumePageProps> = ({ onBackToPortfolio }) => 
           <section className="resume-section">
             <h2 className="resume-section-title">TECHNICAL SKILLS</h2>
             <ul className="resume-skills-list">
-              <li><strong>Core Full-Stack:</strong> TypeScript, Next.js, React.js, MongoDB, Express.js (In Progress), JavaScript (ES6+), Tailwind CSS</li>
-              <li><strong>Defensive Engineering &amp; Backend:</strong> Role-Based Authorization (RBAC), Input Validation, JWT, RESTful APIs, Node.js</li>
-              <li><strong>Databases:</strong> MongoDB, MySQL, PostgreSQL</li>
-              <li><strong>CS Foundations &amp; Tools:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (Java, C/C++), Git, GitHub, Postman, Vite, Vercel</li>
+              <li><strong>Core Full-Stack:</strong> TypeScript, Next.js, React, Node.js, Express.js, FastAPI (Python), Tailwind CSS</li>
+              <li><strong>Security &amp; Verification:</strong> Role-Based Access Control (RBAC), JWT, Input/SSRF Guardrails, Vitest, pytest</li>
+              <li><strong>Databases &amp; Infra:</strong> PostgreSQL, MySQL, MongoDB, Docker, Vercel, Git / GitHub Actions</li>
+              <li><strong>Desktop &amp; Languages:</strong> Electron, KaTeX, PDF/XLSX Automation, Java / Spring Boot, C/C++</li>
             </ul>
           </section>
 
           {/* Featured Projects */}
           <section className="resume-section">
-            <h2 className="resume-section-title">FEATURED PROJECTS</h2>
+            <h2 className="resume-section-title">FEATURED PROJECTS (TOP 3)</h2>
+
+            <div className="resume-entry">
+              <div className="resume-entry-header">
+                <div className="resume-entry-title">
+                  <strong>Hospital Doctor Duty Roster</strong>
+                  <span className="resume-entry-stack"> — React, TypeScript, FastAPI, PostgreSQL, Docker</span>
+                </div>
+                <div className="resume-entry-links">
+                  <a href="https://hospital-doctor-duty-roster.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> |{' '}
+                  <a href="https://github.com/EHMahi9/hospital-doctor-duty-roster" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+              <p className="resume-entry-sub">Constraint-based healthcare shift scheduling platform with clinic exports</p>
+              <ul className="resume-bullets">
+                <li>Engineered conflict-free monthly doctor roster generation, fairness workload scoring, and leave workflows backed by PostgreSQL.</li>
+                <li>Implemented white-label clinic letterhead PDF &amp; Excel exports, replacement advisor suggestions, and Bangla/English WhatsApp digests.</li>
+                <li>Verified role-based dashboards, scheduler constraints, and containerized FastAPI deployments with automated pytest regression checks.</li>
+              </ul>
+            </div>
 
             <div className="resume-entry">
               <div className="resume-entry-header">
@@ -129,51 +149,29 @@ export const ResumePage: React.FC<ResumePageProps> = ({ onBackToPortfolio }) => 
                   <a href="https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
-              <p className="resume-entry-sub">Evidence-grounded health information assistant prototype — Built in memory of Dr. Md. Momenul Islam</p>
+              <p className="resume-entry-sub">Evidence-grounded multilingual health information retrieval prototype</p>
               <ul className="resume-bullets">
-                <li>Developed a multilingual health assistant interface addressing queries across English, Bangla, and Banglish.</li>
-                <li>Grounded information using curated NHS clinical sources with transparent source provenance tracking and safety disclaimers.</li>
-                <li>Implemented out-of-scope refusal protocols and emergency routing to avoid ungrounded generative health advice.</li>
-                <li>Built a modern, accessible web interface with responsive conversation flow.</li>
-                <li><em>Architecture Note:</em> Retrieval pipeline runs on a high-memory local environment; cloud deployment pending.</li>
+                <li>Built deterministic retrieval grounded strictly in 119 curated NHS clinical passages across English, Bangla, and Banglish.</li>
+                <li>Enforced out-of-scope refusal protocols, emergency triage routing, and source provenance cards with unconstrained LLM generation disabled.</li>
+                <li>Designed responsive React + TypeScript interface backed by FastAPI (high-memory retrieval runs locally).</li>
               </ul>
             </div>
 
             <div className="resume-entry">
               <div className="resume-entry-header">
                 <div className="resume-entry-title">
-                  <strong>NoboGhat</strong>
-                  <span className="resume-entry-stack"> — Next.js, React, Java, Spring Boot, MySQL, JWT</span>
+                  <strong>Multi-AI Autonomous Council</strong>
+                  <span className="resume-entry-stack"> — Electron, TypeScript, React 19, Node.js, Security</span>
                 </div>
                 <div className="resume-entry-links">
-                  <a href="https://noboghatbangladesh.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> |{' '}
-                  <a href="https://github.com/EHMahi9/NoboGhat-Bangladesh" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a href="https://github.com/EHMahi9/Multi-AI-Orchestrator" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
-              <p className="resume-entry-sub">Decoupled inland waterway logistics &amp; cargo booking platform</p>
+              <p className="resume-entry-sub">Desktop multi-model consensus workstation coordinating ChatGPT, Gemini, DeepSeek &amp; Claude</p>
               <ul className="resume-bullets">
-                <li>Developed a responsive, accessible frontend using Next.js and Tailwind CSS with server-side rendering.</li>
-                <li>Engineered decoupled backend services with Java, Spring Boot, and MySQL for boat discovery and capacity-aware cargo booking.</li>
-                <li>Implemented live cargo capacity tracking and role-based access control for farmers, traders, and boat operators.</li>
-              </ul>
-            </div>
-
-            <div className="resume-entry">
-              <div className="resume-entry-header">
-                <div className="resume-entry-title">
-                  <strong>HeliosTrack</strong>
-                  <span className="resume-entry-stack"> — React, Node.js, Express, MySQL, WebSockets, Chart.js</span>
-                </div>
-                <div className="resume-entry-links">
-                  <a href="https://helios-track-distributed-solar-moni.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> |{' '}
-                  <a href="https://github.com/EHMahi9/HeliosTrack---Distributed-Solar-Monitoring-System" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-              </div>
-              <p className="resume-entry-sub">Real-time distributed solar array monitoring dashboard</p>
-              <ul className="resume-bullets">
-                <li>Designed and built a telemetry dashboard featuring live Socket.io telemetry updates streamed every 5 seconds.</li>
-                <li>Integrated interactive Chart.js grid and virtual battery controller to visualize distributed solar array performance.</li>
-                <li>Connected Node.js API with Aiven Cloud MySQL database for reliable persistence and fast querying of inverter metrics.</li>
+                <li>Engineered parallel fan-out, blind peer critique, and master synthesis with cross-framework DOM automation across 4 AI web sessions.</li>
+                <li>Enforced strict allowlisted command execution, canonical realpath PathGuard isolation, and SHA-256 approval gates.</li>
+                <li>Verified closed-loop state machine, IPC security boundaries, and DOM drivers with 133 passing automated tests.</li>
               </ul>
             </div>
           </section>
@@ -183,17 +181,17 @@ export const ResumePage: React.FC<ResumePageProps> = ({ onBackToPortfolio }) => 
             <h2 className="resume-section-title">EDUCATION & TRAINING</h2>
             <div className="resume-entry">
               <div className="resume-entry-header">
-                <strong>Bachelor of Science in Computer Science & Engineering</strong>
-                <span>In Progress</span>
+                <strong>Bachelor of Science in Software Engineering</strong>
+                <span>Daffodil International University • In Progress</span>
               </div>
-              <p className="resume-entry-sub">Current CGPA: 3.67</p>
+              <p className="resume-entry-sub">Current CGPA: 3.67 • Core coursework in Algorithms, OOP, Database Systems, OS &amp; Web Development</p>
             </div>
             <div className="resume-entry" style={{ marginTop: '12px' }}>
               <div className="resume-entry-header">
                 <strong>Full-Stack Web Development Training</strong>
-                <span>Programming Hero (Batch 14, In Progress)</span>
+                <span>Programming Hero (Batch 14)</span>
               </div>
-              <p className="resume-entry-sub">Intensive practical coursework covering modern JavaScript, React, Next.js, Node.js, Express, Better Auth, and MongoDB.</p>
+              <p className="resume-entry-sub">Intensive practical coursework covering modern JavaScript, TypeScript, React, Next.js, Node.js, Express, and MongoDB.</p>
             </div>
           </section>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandLogo } from './BrandLogo';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -9,13 +10,7 @@ export const Footer: React.FC = () => {
         {/* Brand & Short Bio */}
         <div>
           <a className="brand" href="#home" aria-label="EHM Home">
-            <img
-              className="site-logo"
-              src="/assets/brand/ehm-logo.svg?v=1"
-              width="136"
-              height="38"
-              alt="EHM"
-            />
+            <BrandLogo className="site-logo" width={136} height={38} />
           </a>
           <p>AI Systems, Reliability &amp; Full-Stack Engineer — Dhaka, Bangladesh.</p>
         </div>

@@ -10,9 +10,9 @@ export const About: React.FC = () => {
     },
     {
       num: '02',
-      title: 'Production Rescue & APIs',
+      title: 'Full-Stack Product & API Systems',
       description:
-        'Debugging broken Next.js, FastAPI, PostgreSQL, and Node.js systems—fixing auth, webhooks, CORS, and deployment bottlenecks.'
+        'Building structured Next.js, Express, FastAPI, PostgreSQL, and MongoDB applications with role-based auth, payments, and PDF/Excel exports.'
     },
     {
       num: '03',

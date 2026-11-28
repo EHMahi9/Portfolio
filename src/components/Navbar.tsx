@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { BrandLogo } from './BrandLogo';
 
 // Theme options supported by the application
 type Theme = 'dark' | 'light';
@@ -168,13 +169,7 @@ export const Navbar: React.FC = () => {
       <div className="container header-layout">
         {/* Brand Logo */}
         <a className="brand" href="#home" aria-label="EHM Home">
-          <img
-            className="site-logo"
-            src="/assets/brand/ehm-logo.svg?v=1"
-            width="136"
-            height="38"
-            alt="EHM"
-          />
+          <BrandLogo className="site-logo" width={136} height={38} />
         </a>
 
         {/* Primary Navigation Drawer */}

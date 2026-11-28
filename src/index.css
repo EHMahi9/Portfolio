@@ -668,6 +668,36 @@ ol {
     color: var(--headline-start);
 }
 
+/* Hero Punchline with Gradient Accent */
+.hero-punchline-wrap {
+    margin: 12px 0 14px;
+}
+
+.hero-punchline {
+    font-size: clamp(1.45rem, 2.9vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--headline-start);
+}
+
+.hero-gradient-text {
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #10b981;
+}
+
+html[data-theme="light"] .hero-gradient-text {
+    background: linear-gradient(135deg, #059669 0%, #0891b2 50%, #0284c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #059669;
+}
+
 /* Rotating Role Title */
 .hero-role {
     display: inline-flex;
@@ -1092,6 +1122,7 @@ dd {
 
 #projects,
 .project-showcase,
+#risk-snapshot,
 #about,
 #skills,
 #services,
@@ -2078,7 +2109,7 @@ ul {
     }
 
     .browser-screen {
-        aspect-ratio: 16 / 11;
+        aspect-ratio: 16 / 10;
     }
 
     .footer-layout {
@@ -3929,4 +3960,258 @@ html[data-theme="light"] .project-modal-footer {
   .project-modal-footer .button-primary {
     grid-column: span 2;
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.risk-snapshot-shell {
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 20px;
+}
+
+.risk-snapshot-header h2 {
+  margin: 8px 0 10px;
+}
+
+.risk-snapshot-intro {
+  max-width: 70ch;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.risk-snapshot-form {
+  display: grid;
+  gap: 12px;
+}
+
+.risk-snapshot-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.risk-snapshot-input-group input {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--control-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.risk-snapshot-input-group input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.risk-snapshot-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.risk-preset-label {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.risk-preset-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--control-bg);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.risk-preset-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--control-hover);
+  color: var(--text);
+}
+
+.risk-preset-btn.is-sample {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+
+.risk-snapshot-error {
+  margin-top: 4px;
+}
+
+.risk-snapshot-report {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.risk-report-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.risk-report-meta {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.risk-report-target {
+  margin: 0;
+  font-size: 1.08rem;
+  word-break: break-all;
+}
+
+.risk-score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--line-strong);
+  background: var(--control-bg);
+  color: var(--text);
+}
+
+.risk-score-badge.is-critical,
+.risk-score-badge.is-high {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+}
+
+.risk-score-badge.is-moderate {
+  color: var(--accent-warm);
+  border-color: color-mix(in srgb, var(--accent-warm) 55%, transparent);
+}
+
+.risk-score-badge.is-low {
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 55%, transparent);
+}
+
+.risk-findings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.risk-finding-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--control-bg);
+}
+
+.risk-finding-item strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+}
+
+.risk-finding-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.risk-severity-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-soft);
+}
+
+.risk-severity-pill.is-critical,
+.risk-severity-pill.is-high {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.risk-severity-pill.is-medium {
+  color: var(--accent-warm);
+  border-color: color-mix(in srgb, var(--accent-warm) 45%, transparent);
+}
+
+.risk-clean-note {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
+  background: var(--control-bg);
+  color: var(--success);
+  font-size: 0.92rem;
+}
+
+.risk-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.risk-actions-hint {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.contact-turnstile-row {
+  margin-bottom: 4px;
+}
+
+.contact-turnstile {
+  min-height: 65px;
+}
+
+.contact-security-note {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
 }

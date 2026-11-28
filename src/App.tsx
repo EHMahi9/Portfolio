@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
+import { RiskSnapshot } from './components/RiskSnapshot';
 import { OfferLadder } from './components/OfferLadder';
 import { Process } from './components/Process';
 import { Education } from './components/Education';
@@ -195,6 +196,7 @@ export const App: React.FC = () => {
             <About />
             <Skills />
             <Projects />
+            <RiskSnapshot />
             <OfferLadder />
             <Process />
             <Education />

@@ -1,23 +1,37 @@
-const requestLog = new Map();
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-const RATE_LIMIT_MAX_REQUESTS = 5;
+const {
+    createChallengeToken,
+    enforceRateLimits,
+    getClientIp,
+    verifyChallengeToken,
+    verifyTurnstile
+} = require("./_lib/security");
 
-const getClientIp = (request) =>
-    request.headers?.["x-forwarded-for"]?.split(",")[0].trim()
-    || request.socket?.remoteAddress
-    || "unknown";
-
-const isRateLimited = (ip) => {
-    const now = Date.now();
-    const recentRequests = (requestLog.get(ip) || []).filter((timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS);
-    recentRequests.push(now);
-    requestLog.set(ip, recentRequests);
-    return recentRequests.length > RATE_LIMIT_MAX_REQUESTS;
-};
+function isChallengeRequest(request) {
+    if (request.query?.challenge === "1") {
+        return true;
+    }
+    try {
+        const parsed = new URL(request.url || "/", "http://localhost");
+        return parsed.searchParams.get("challenge") === "1";
+    } catch {
+        return false;
+    }
+}
 
 module.exports = async (request, response) => {
+    if (request.method === "GET") {
+        if (!isChallengeRequest(request)) {
+            response.setHeader("Allow", "GET, POST");
+            return response.status(400).json({ error: "Missing challenge parameter." });
+        }
+        response.setHeader("Cache-Control", "no-store");
+        return response.status(200).json({
+            challengeToken: createChallengeToken()
+        });
+    }
+
     if (request.method !== "POST") {
-        response.setHeader("Allow", "POST");
+        response.setHeader("Allow", "GET, POST");
         return response.status(405).json({ error: "Method not allowed." });
     }
 
@@ -37,17 +51,25 @@ module.exports = async (request, response) => {
         return response.status(400).json({ error: "Unable to process this request." });
     }
 
-    // 2. In-memory per-container rate limit
-    if (isRateLimited(getClientIp(request))) {
-        return response.status(429).json({ error: "Too many messages. Please try again later." });
+    // 2. Stateless HMAC timestamp challenge (>= 3s dwell time)
+    const challengeCheck = verifyChallengeToken(payload?.challengeToken);
+    if (!challengeCheck.ok) {
+        return response.status(400).json({ error: challengeCheck.reason });
     }
 
-    // 3. Type validation
+    // 3. Cloudflare Turnstile verification (enforced whenever TURNSTILE_SECRET_KEY is configured)
+    const clientIp = getClientIp(request);
+    const turnstileCheck = await verifyTurnstile(payload?.turnstileToken, clientIp);
+    if (!turnstileCheck.ok) {
+        return response.status(403).json({ error: turnstileCheck.reason });
+    }
+
+    // 4. Type validation
     if (![name, email, subject, message].every((value) => typeof value === "string")) {
         return response.status(400).json({ error: "All fields must be valid text." });
     }
 
-    // 4. Strip CR/LF to prevent header injection attacks
+    // 5. Strip CR/LF to prevent header injection attacks
     const cleanName = name.replace(/[\r\n]+/g, " ").trim();
     const cleanEmail = email.replace(/[\r\n]+/g, " ").trim();
     const cleanSubject = subject.replace(/[\r\n]+/g, " ").trim();
@@ -63,7 +85,7 @@ module.exports = async (request, response) => {
         return response.status(400).json({ error: "Project URL must start with http:// or https://." });
     }
 
-    // 5. Length & format bounds
+    // 6. Length & format bounds
     if (cleanName.length < 2 || cleanName.length > 100) {
         return response.status(400).json({ error: "Name must be between 2 and 100 characters." });
     }
@@ -78,6 +100,22 @@ module.exports = async (request, response) => {
 
     if (cleanMessage.length < 15 || cleanMessage.length > 5000) {
         return response.status(400).json({ error: "Message must be between 15 and 5000 characters." });
+    }
+
+    // 7. Distributed rate limits + payload deduplication (Upstash Redis or memory fallback)
+    const rateCheck = await enforceRateLimits({
+        scope: "contact",
+        ip: clientIp,
+        email: cleanEmail,
+        dedupPayload: `${cleanEmail.toLowerCase()}\n${cleanMessage}`,
+        ipLimit: 3,
+        ipWindowSec: 600,
+        emailLimit: 2,
+        emailWindowSec: 86400,
+        dailyGlobalLimit: 25
+    });
+    if (!rateCheck.allowed) {
+        return response.status(429).json({ error: rateCheck.reason });
     }
 
     const resendApiKey = process.env.RESEND_API_KEY;
@@ -103,7 +141,7 @@ module.exports = async (request, response) => {
         `Email:   ${cleanEmail}`,
         `Subject: ${cleanSubject}`,
         cleanProjectUrl ? `URL:     ${cleanProjectUrl}` : null,
-        `IP:      ${getClientIp(request)}`,
+        `IP:      ${clientIp}`,
         `Date:    ${new Date().toISOString()}`,
         `--------------------------------------------------`,
         `Message:`,

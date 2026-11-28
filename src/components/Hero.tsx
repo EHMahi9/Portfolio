@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { ResumeModal } from './ResumeModal';
 
 export const Hero: React.FC = () => {
   const originalName = 'Ebnul Hasan Mahi';
   const words = ['Ebnul', 'Hasan', 'Mahi'];
   const [displayChars, setDisplayChars] = useState<string[]>(originalName.split(''));
   const [isGlitching, setIsGlitching] = useState(false);
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const glitchIntervalRef = useRef<number | null>(null);
 
   // 1. Subtle, Professional Character Decryption Effect with Subpixel-Stable Slots
@@ -67,9 +69,9 @@ export const Hero: React.FC = () => {
 
   // 2. Rotating Role Title every 2.8 seconds
   const roles = [
-    'AI Systems & Reliability Engineer',
-    'Full-Stack Rescue Specialist (Next.js / FastAPI)',
-    'Software Systems Architect'
+    'Full-Stack & AI Systems Engineer',
+    'Next.js, React & FastAPI Developer',
+    'B.Sc. in Software Engineering (DIU)'
   ];
   const [roleIndex, setRoleIndex] = useState(0);
 
@@ -103,7 +105,7 @@ export const Hero: React.FC = () => {
 
           <p className="hero-eyebrow">
             <span className="hero-eyebrow-dot" aria-hidden="true"></span>
-            AVAILABLE FOR SPRINT RESCUES, AI EVALOPS &amp; B2B SYSTEMS
+            OPEN TO FULL-STACK ROLES, B2B DEPLOYMENTS &amp; SCOPED MVP BUILDS
           </p>
 
           <h1
@@ -144,29 +146,52 @@ export const Hero: React.FC = () => {
             </span>
           </h1>
 
-          <h2 className="hero-role" id="heroRole">
+          <div className="hero-punchline-wrap">
+            <h2 className="hero-punchline">
+              I engineer systems that{' '}
+              <span className="hero-gradient-text">prove they work</span>{' '}
+              before they ship.
+            </h2>
+          </div>
+
+          <p className="hero-role" id="heroRole">
             {roles[roleIndex]}
-          </h2>
+          </p>
 
           <p className="hero-lead">
-            I engineer, audit, and rescue production Next.js, FastAPI, and AI retrieval systems—combining
-            automated test harnesses, zero-hallucination RAG guardrails, and sub-512MB cloud optimization.
+            Evidence-backed full-stack web applications, clinical healthcare platforms, and AI document/retrieval
+            systems using TypeScript, Next.js, React, FastAPI, and PostgreSQL—verified with automated test suites.
           </p>
 
           <div className="hero-actions">
             <a className="button button-primary" href="#services">
-              Book 48h Rescue / Audit
+              Services &amp; Scoped Builds
             </a>
             <a className="button button-secondary" href="#projects">
               Explore Systems
             </a>
+            <button
+              type="button"
+              className="button button-ghost"
+              onClick={() => setIsResumeModalOpen(true)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Quick Resume
+            </button>
             <a
               className="button button-ghost"
               href="/resume"
               target="_blank"
               rel="noopener noreferrer"
+              title="Open full-page printable resume"
             >
-              Resume
+              Full Resume ↗
             </a>
           </div>
 
@@ -222,7 +247,7 @@ export const Hero: React.FC = () => {
             </div>
 
             <h3 className="hero-card-title">
-              AI verification harnesses, multi-agent pipelines, and production web rescues.
+              Full-stack web apps, turnkey clinic systems, and test-verified AI tooling.
             </h3>
 
             <dl className="signal-list">
@@ -235,13 +260,15 @@ export const Hero: React.FC = () => {
                 <dd>Automated Test Harnesses, Hybrid RAG Guardrails, ONNX Optimization</dd>
               </div>
               <div>
-                <dt>Delivery Focus</dt>
-                <dd>48h Production Rescues, AI EvalOps Audits &amp; Turnkey B2B Systems</dd>
+                <dt>Focus Areas</dt>
+                <dd>Software Engineering Roles, Clinic B2B Setups &amp; Scoped MVP Sprints</dd>
               </div>
             </dl>
           </div>
         </aside>
       </div>
+
+      <ResumeModal isOpen={isResumeModalOpen} onClose={() => setIsResumeModalOpen(false)} />
     </section>
   );
 };
