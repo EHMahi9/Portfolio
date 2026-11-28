@@ -24,18 +24,18 @@ export const projectsData: Project[] = [
       'PostgreSQL relational data model with role-based staff dashboards and leave workflows'
     ],
     technologies: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker'],
-    image: '/assets/images/optimized/roster-dashboard.webp',
-    imageAlt: 'Hospital Doctor Duty Roster interactive monthly calendar and shift assignment interface',
+    image: '/assets/images/optimized/roster-analytics.webp',
+    imageAlt: 'Hospital Doctor Duty Roster command center analytics, workload distribution, and duty mix overview',
     screenshots: [
-      {
-        src: '/assets/images/optimized/roster-dashboard.webp',
-        alt: 'Hospital Doctor Duty Roster interactive monthly calendar and shift assignment interface',
-        label: 'Monthly Roster'
-      },
       {
         src: '/assets/images/optimized/roster-analytics.webp',
         alt: 'Hospital Doctor Duty Roster command center analytics and duty mix workload distribution',
-        label: 'Duty Analytics'
+        label: 'Command Dashboard'
+      },
+      {
+        src: '/assets/images/optimized/roster-dashboard.webp',
+        alt: 'Hospital Doctor Duty Roster interactive monthly calendar and shift assignment interface',
+        label: 'Monthly Calendar'
       }
     ],
     browserUrl: 'hospital-doctor-duty-roster.vercel.app',
@@ -147,18 +147,18 @@ export const projectsData: Project[] = [
       '133/133 automated unit tests verifying state machine, IPC security, and DOM submission'
     ],
     technologies: ['Electron', 'TypeScript', 'React 19', 'Node.js', 'MCP Bridge', 'Security'],
-    image: '/assets/images/optimized/multi-ai-cockpit.webp',
-    imageAlt: 'Multi-AI Autonomous Development Controller desktop cockpit with 4-AI Fast-Cast and consensus stream',
+    image: '/assets/images/optimized/multi-ai-council.webp',
+    imageAlt: 'Multi-AI Council modern interface showing 98% 4/4 consensus quorum synthesis, model telemetry, and discussion streams',
     screenshots: [
+      {
+        src: '/assets/images/optimized/multi-ai-council.webp',
+        alt: 'Multi-AI Council modern view showing 98% 4/4 consensus quorum synthesis, model telemetry, and discussion streams',
+        label: 'Modern Council'
+      },
       {
         src: '/assets/images/optimized/multi-ai-cockpit.webp',
         alt: 'Multi-AI Autonomous Development Controller cockpit showing Mission Control, Consensus turns, and 4-AI Fast-Cast',
         label: 'Developer Cockpit'
-      },
-      {
-        src: '/assets/images/optimized/multi-ai-council.webp',
-        alt: 'Multi-AI Council modern view showing 98% 4/4 consensus quorum synthesis and model status',
-        label: 'Modern Council'
       }
     ],
     browserUrl: 'local-desktop-workstation',
