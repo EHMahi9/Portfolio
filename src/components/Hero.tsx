@@ -1,6 +1,87 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+
+const ROLES = [
+  'Full-Stack & AI Systems Engineer',
+  'Next.js, React & FastAPI Developer',
+  'Clinical & Surgical AI Systems Engineer'
+];
 
 export const Hero: React.FC = () => {
+  const originalName = 'Ebnul Hasan Mahi';
+  const words = ['Ebnul', 'Hasan', 'Mahi'];
+  const [displayChars, setDisplayChars] = useState<string[]>(originalName.split(''));
+  const [isGlitching, setIsGlitching] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const glitchIntervalRef = useRef<number | null>(null);
+
+  // Subtle Character Decryption Effect with Subpixel-Stable Slots
+  const triggerDecryption = useCallback(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const upperLetters = 'ABCDEFGHJKLNPQRSTUVXYZ0123456789';
+    const lowerLetters = 'abcdefghijklnopqrstuvxyz0123456789';
+    const wideLetters = 'WM80';
+    const narrowLetters = 'il1!|';
+    let iteration = 0;
+
+    if (glitchIntervalRef.current) {
+      clearInterval(glitchIntervalRef.current);
+    }
+
+    setIsGlitching(true);
+
+    glitchIntervalRef.current = window.setInterval(() => {
+      setDisplayChars(
+        originalName.split('').map((char, index) => {
+          if (char === ' ') return ' ';
+          if (index < iteration) return originalName[index];
+          if (char === 'i' || char === 'l') {
+            return narrowLetters[Math.floor(Math.random() * narrowLetters.length)];
+          }
+          if (char === 'm' || char === 'M' || char === 'w' || char === 'W') {
+            return wideLetters[Math.floor(Math.random() * wideLetters.length)];
+          }
+          if (char === char.toUpperCase()) {
+            return upperLetters[Math.floor(Math.random() * upperLetters.length)];
+          }
+          return lowerLetters[Math.floor(Math.random() * lowerLetters.length)];
+        })
+      );
+
+      if (iteration >= originalName.length) {
+        if (glitchIntervalRef.current) {
+          clearInterval(glitchIntervalRef.current);
+        }
+        setIsGlitching(false);
+        setDisplayChars(originalName.split(''));
+      }
+
+      iteration += 1 / 2;
+    }, 28);
+  }, [originalName]);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      triggerDecryption();
+    }
+    return () => {
+      if (glitchIntervalRef.current) clearInterval(glitchIntervalRef.current);
+    };
+  }, [triggerDecryption]);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const interval = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2800);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="container hero-grid">
@@ -18,9 +99,45 @@ export const Hero: React.FC = () => {
               />
             </div>
             <div className="hero-identity-text">
-              <h1 id="hero-title">Ebnul Hasan Mahi</h1>
-              <p className="hero-role" id="heroRole">
-                Full-Stack &amp; AI Systems Engineer
+              <h1
+                id="hero-title"
+                className={isGlitching ? 'is-glitching' : ''}
+                onMouseEnter={triggerDecryption}
+              >
+                <span className="sr-only">{originalName}</span>
+                <span aria-hidden="true" className="hero-title-visual">
+                  {words.map((word, wordIdx) => {
+                    const wordStartIndex = wordIdx === 0 ? 0 : wordIdx === 1 ? 6 : 12;
+                    return (
+                      <React.Fragment key={word}>
+                        {wordIdx > 0 && <span className="hero-title-space"> </span>}
+                        <span className="hero-title-word">
+                          {word.split('').map((targetChar, charIdx) => {
+                            const globalIdx = wordStartIndex + charIdx;
+                            const currentChar = displayChars[globalIdx] || targetChar;
+                            const isScrambled = isGlitching && currentChar !== targetChar;
+                            return (
+                              <span key={charIdx} className="hero-char-slot">
+                                <span className="hero-char-ghost" aria-hidden="true">
+                                  {targetChar}
+                                </span>
+                                <span
+                                  className={`hero-char-glyph ${isScrambled ? 'is-scrambled' : 'is-resolved'}`}
+                                  aria-hidden="true"
+                                >
+                                  {currentChar}
+                                </span>
+                              </span>
+                            );
+                          })}
+                        </span>
+                      </React.Fragment>
+                    );
+                  })}
+                </span>
+              </h1>
+              <p className="hero-role" id="heroRole" aria-live="polite">
+                {ROLES[roleIndex]}
               </p>
             </div>
           </div>

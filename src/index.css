@@ -652,14 +652,65 @@ ol {
     text-transform: uppercase;
 }
 
-/* Hero Title */
+/* Hero Title with Subpixel-Anchored Character Slots (Zero Layout Shift) */
 #hero-title {
+    position: relative;
+    display: inline-block;
     margin: 0;
     max-width: 100%;
     font-size: clamp(2.4rem, 4.3vw, 3.9rem);
     font-weight: 750;
     line-height: 1.06;
     letter-spacing: -0.02em;
+    color: var(--headline-start);
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+}
+
+.hero-title-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.hero-title-space {
+    display: inline;
+    white-space: normal;
+}
+
+.hero-char-slot {
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+    text-align: center;
+}
+
+.hero-char-ghost {
+    display: inline-block;
+    visibility: hidden;
+    user-select: none;
+    pointer-events: none;
+}
+
+.hero-char-glyph {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: 100%;
+    line-height: inherit;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.hero-char-glyph.is-scrambled {
+    color: var(--accent);
+    text-shadow: 0 0 14px var(--accent-glow);
+}
+
+.hero-char-glyph.is-resolved {
     color: var(--headline-start);
 }
 
@@ -728,6 +779,26 @@ html[data-theme="light"] .hero-gradient-text {
     flex: 0 0 auto;
     background: var(--success, #34d399);
     box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+    animation: statusPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+    }
+    50% {
+        opacity: 0.65;
+        transform: scale(1.22);
+        box-shadow: 0 0 14px rgba(52, 211, 153, 0.85);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-availability-dot {
+        animation: none;
+    }
 }
 
 .hero-actions,
@@ -1811,6 +1882,14 @@ html[data-theme="light"] .project-showcase.is-flagship .browser-mockup {
 .js-enabled [data-reveal].is-visible {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+}
+
+.hero-copy {
+    animation: fade-up 720ms ease both;
+}
+
+.hero-visual {
+    animation: fade-up 720ms ease 120ms both;
 }
 
 .button,
