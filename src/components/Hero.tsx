@@ -1,157 +1,50 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React from 'react';
 
 export const Hero: React.FC = () => {
-  const originalName = 'Ebnul Hasan Mahi';
-  const words = ['Ebnul', 'Hasan', 'Mahi'];
-  const [displayChars, setDisplayChars] = useState<string[]>(originalName.split(''));
-  const [isGlitching, setIsGlitching] = useState(false);
-  const glitchIntervalRef = useRef<number | null>(null);
-
-  // Subtle, Professional Character Decryption Effect with Subpixel-Stable Slots
-  const triggerDecryption = useCallback(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const upperLetters = 'ABCDEFGHJKLNPQRSTUVXYZ0123456789';
-    const lowerLetters = 'abcdefghijklnopqrstuvxyz0123456789';
-    const wideLetters = 'WM80';
-    const narrowLetters = 'il1!|';
-    let iteration = 0;
-
-    if (glitchIntervalRef.current) {
-      clearInterval(glitchIntervalRef.current);
-    }
-
-    setIsGlitching(true);
-
-    glitchIntervalRef.current = window.setInterval(() => {
-      setDisplayChars(
-        originalName.split('').map((char, index) => {
-          if (char === ' ') return ' ';
-          if (index < iteration) return originalName[index];
-          if (char === 'i' || char === 'l') {
-            return narrowLetters[Math.floor(Math.random() * narrowLetters.length)];
-          }
-          if (char === 'm' || char === 'M' || char === 'w' || char === 'W') {
-            return wideLetters[Math.floor(Math.random() * wideLetters.length)];
-          }
-          if (char === char.toUpperCase()) {
-            return upperLetters[Math.floor(Math.random() * upperLetters.length)];
-          }
-          return lowerLetters[Math.floor(Math.random() * lowerLetters.length)];
-        })
-      );
-
-      if (iteration >= originalName.length) {
-        if (glitchIntervalRef.current) {
-          clearInterval(glitchIntervalRef.current);
-        }
-        setIsGlitching(false);
-        setDisplayChars(originalName.split(''));
-      }
-
-      iteration += 1 / 2;
-    }, 28);
-  }, [originalName]);
-
-  // Run decryption effect once on mount if motion is enabled
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!prefersReducedMotion) {
-      triggerDecryption();
-    }
-    return () => {
-      if (glitchIntervalRef.current) clearInterval(glitchIntervalRef.current);
-    };
-  }, [triggerDecryption]);
-
   return (
-    <section className="hero section-pad" id="home" aria-labelledby="hero-title">
+    <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="container hero-grid">
         {/* Left Column: Copy & Actions */}
         <div className="hero-copy">
-          {/* Mobile-Only Avatar */}
-          <div className="hero-mobile-avatar" aria-hidden="true">
-            <img
-              src="/assets/images/optimized/portrait.webp"
-              width="140"
-              height="140"
-              alt="Portrait of Ebnul Hasan Mahi"
-              decoding="async"
-              loading="eager"
-            />
+          <div className="hero-identity">
+            <div className="hero-mobile-avatar" aria-hidden="true">
+              <img
+                src="/assets/images/optimized/portrait.webp"
+                width="140"
+                height="140"
+                alt="Portrait of Ebnul Hasan Mahi"
+                decoding="async"
+                loading="eager"
+              />
+            </div>
+            <div className="hero-identity-text">
+              <h1 id="hero-title">Ebnul Hasan Mahi</h1>
+              <p className="hero-role" id="heroRole">
+                Full-Stack &amp; AI Systems Engineer
+              </p>
+            </div>
           </div>
-
-          <p className="hero-eyebrow">
-            <span className="hero-eyebrow-dot" aria-hidden="true"></span>
-            OPEN TO FULL-STACK ROLES, B2B DEPLOYMENTS &amp; SCOPED MVP BUILDS
-          </p>
-
-          <h1
-            id="hero-title"
-            className={isGlitching ? 'is-glitching' : ''}
-            onMouseEnter={triggerDecryption}
-          >
-            <span className="sr-only">{originalName}</span>
-            <span aria-hidden="true" className="hero-title-visual">
-              {words.map((word, wordIdx) => {
-                const wordStartIndex = wordIdx === 0 ? 0 : wordIdx === 1 ? 6 : 12;
-                return (
-                  <React.Fragment key={word}>
-                    {wordIdx > 0 && <span className="hero-title-space"> </span>}
-                    <span className="hero-title-word">
-                      {word.split('').map((targetChar, charIdx) => {
-                        const globalIdx = wordStartIndex + charIdx;
-                        const currentChar = displayChars[globalIdx] || targetChar;
-                        const isScrambled = isGlitching && currentChar !== targetChar;
-                        return (
-                          <span key={charIdx} className="hero-char-slot">
-                            <span className="hero-char-ghost" aria-hidden="true">
-                              {targetChar}
-                            </span>
-                            <span
-                              className={`hero-char-glyph ${isScrambled ? 'is-scrambled' : 'is-resolved'}`}
-                              aria-hidden="true"
-                            >
-                              {currentChar}
-                            </span>
-                          </span>
-                        );
-                      })}
-                    </span>
-                  </React.Fragment>
-                );
-              })}
-            </span>
-          </h1>
-
-          <div className="hero-punchline-wrap">
-            <h2 className="hero-punchline">
-              I engineer systems that{' '}
-              <span className="hero-gradient-text">prove they work</span>{' '}
-              before they ship.
-            </h2>
-          </div>
-
-          <p className="hero-role" id="heroRole">
-            Full-Stack &amp; AI Systems Engineer
-          </p>
 
           <p className="hero-lead">
-            TypeScript, Next.js/React, Python/FastAPI, PostgreSQL &amp; test-verified AI systems.
+            I engineer full-stack web applications and test-verified AI systems that{' '}
+            <span className="hero-gradient-text">prove they work</span> before they ship.
+          </p>
+
+          <p className="hero-availability">
+            <span className="hero-availability-dot" aria-hidden="true"></span>
+            Open to Full-Stack &amp; AI roles and scoped builds.
           </p>
 
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">
-              Explore Systems
+              View Projects
             </a>
             <a className="button button-secondary" href="#contact">
-              Discuss a Project
+              Get in Touch
             </a>
           </div>
 
           <nav className="social-row" aria-label="Social links">
-            <span className="social-row-label">Connect:</span>
             <a
               className="social-link"
               href="https://github.com/EHMahi9"
@@ -161,7 +54,6 @@ export const Hero: React.FC = () => {
             >
               GitHub
             </a>
-            <span className="social-separator" aria-hidden="true">/</span>
             <a
               className="social-link"
               href="https://www.linkedin.com/in/ebnul-hasan-mahi/"
@@ -171,16 +63,19 @@ export const Hero: React.FC = () => {
             >
               LinkedIn
             </a>
-            <span className="social-separator" aria-hidden="true">/</span>
-            <a className="social-link" href="mailto:ebnulhasanmahi001@gmail.com" aria-label="Email Ebnul Hasan Mahi">
+            <a
+              className="social-link"
+              href="mailto:ebnulhasanmahi001@gmail.com"
+              aria-label="Email Ebnul Hasan Mahi"
+            >
               Email
             </a>
           </nav>
         </div>
 
-        {/* Right Column: Framed Portrait Card + Live Availability Status Chip */}
-        <aside className="hero-visual" aria-label="Profile summary">
-          <div className="portrait-block" style={{ position: 'relative' }}>
+        {/* Right Column: Clean Framed Portrait */}
+        <aside className="hero-visual" aria-label="Portrait preview">
+          <div className="portrait-block">
             <img
               src="/assets/images/optimized/portrait.webp"
               width="700"
@@ -190,44 +85,6 @@ export const Hero: React.FC = () => {
               loading="eager"
               {...{ fetchpriority: 'high' }}
             />
-            <div
-              style={{
-                position: 'absolute',
-                bottom: '16px',
-                left: '16px',
-                right: '16px',
-                background: 'rgba(15, 23, 42, 0.85)',
-                backdropFilter: 'blur(8px)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                borderRadius: '12px',
-                padding: '10px 14px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px'
-              }}
-            >
-              <span
-                style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background: '#22c55e',
-                  boxShadow: '0 0 8px rgba(34, 197, 94, 0.6)',
-                  flexShrink: 0
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono, monospace)',
-                  fontSize: '0.78rem',
-                  color: '#f8fafc',
-                  fontWeight: 500,
-                  letterSpacing: '0.02em'
-                }}
-              >
-                Available for Full-Stack &amp; AI Roles
-              </span>
-            </div>
           </div>
         </aside>
       </div>

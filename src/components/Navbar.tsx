@@ -123,29 +123,46 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // IntersectionObserver detects which section is visible in the viewport to highlight active link
+  // Deterministic scroll spy: select the last section whose top passed header offset
   useEffect(() => {
-    const elements = NAV_ITEMS
+    const sections = NAV_ITEMS
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-38% 0px -54% 0px',
-        threshold: 0.01
-      }
-    );
+    if (!sections.length) return;
 
-    elements.forEach((el) => observer.observe(el));
-    // Disconnect observer on unmount to release resources
-    return () => observer.disconnect();
+    let frameId: number | null = null;
+
+    const updateActive = () => {
+      frameId = null;
+      const headerHeight =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 68;
+      const offset = headerHeight + 24;
+      let current = sections[0].id;
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= offset) {
+          current = section.id;
+        }
+      }
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    updateActive();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    return () => {
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   return (
@@ -169,6 +186,7 @@ export const Navbar: React.FC = () => {
               key={item.id}
               href={item.href}
               className={activeSection === item.id ? 'is-active' : ''}
+              aria-current={activeSection === item.id ? 'location' : undefined}
               onClick={() => { if (isMenuOpen) closeMenu(); }}
             >
               {item.label}
@@ -180,7 +198,7 @@ export const Navbar: React.FC = () => {
         {/* Header Actions */}
         <div className="header-actions">
           <a
-            className="button button-small button-ghost"
+            className="button button-small button-ghost header-resume"
             href="/resume"
             target="_blank"
             rel="noopener noreferrer"

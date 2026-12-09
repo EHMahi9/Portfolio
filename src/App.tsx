@@ -219,7 +219,7 @@ export const App: React.FC<{ initialPath?: string }> = ({ initialPath }) => {
           <Navbar />
 
           {/* Main Content Area */}
-          <main id="main">
+          <main id="main" className="portfolio-main">
             <Hero />
             <StatsBand />
             <Projects />
