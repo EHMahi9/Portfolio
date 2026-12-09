@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { StatsBand } from './components/StatsBand';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
@@ -28,7 +29,7 @@ export const routeMetadata = {
     'Technical resume and engineering background of Ebnul Hasan Mahi, Full-Stack Developer and Software Engineering student.'),
   [caseStudyPath]: metadata(caseStudyPath,
     'Case Study: Dr. Md. Momenul Islam Health Assistant | Ebnul Hasan Mahi',
-    'In-depth engineering case study of an evidence-grounded health assistant prototype using NHS clinical guidance, multilingual semantic retrieval, and deterministic safety triage.',
+    'Engineering case study of a live hybrid clinical AI platform combining anonymous NHS retrieval (119 chunks), RBAC Surgical Study Mode (7,962 chunks), and an OpenVoiceV2 / IndicF5 voice tribute sidecar.',
     'Case Study: Dr. Md. Momenul Islam Health Assistant')
 };
 
@@ -217,6 +218,7 @@ export const App: React.FC<{ initialPath?: string }> = ({ initialPath }) => {
           {/* Main Content Area */}
           <main id="main">
             <Hero />
+            <StatsBand />
             <About />
             <Skills />
             <Projects />

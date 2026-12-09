@@ -100,7 +100,7 @@ export const ArchitectureSection: React.FC = () => {
           <div className="cs-screen-card">
             <figure className="cs-figure">
               <img
-                src="/assets/images/optimized/ai-medical-assistant.webp"
+                src="/assets/images/optimized/ai-medical-assistant.webp?v=2"
                 alt="Dr. Md. Momenul Islam consultation interface showing bilingual NHS Health Info answer, source passages, and Father Voice Tribute playback bar"
                 width={1024}
                 height={958}
@@ -118,7 +118,7 @@ export const ArchitectureSection: React.FC = () => {
           <div className="cs-screen-card">
             <figure className="cs-figure">
               <img
-                src="/assets/images/optimized/ai-medical-specs.webp"
+                src="/assets/images/optimized/ai-medical-specs.webp?v=2"
                 alt="Dr. Md. Momenul Islam system architecture and covered NHS topics modal showing retrieval contract and voice sidecar connection"
                 width={1024}
                 height={958}

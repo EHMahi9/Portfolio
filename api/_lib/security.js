@@ -26,6 +26,16 @@ function getChallengeSecret() {
   if (process.env.CONTACT_CHALLENGE_SECRET) {
     return process.env.CONTACT_CHALLENGE_SECRET;
   }
+  const serverSecretAnchor =
+    process.env.TURNSTILE_SECRET_KEY ||
+    process.env.RESEND_API_KEY ||
+    process.env.TELEGRAM_BOT_TOKEN;
+  if (serverSecretAnchor) {
+    return crypto
+      .createHmac('sha256', serverSecretAnchor)
+      .update('ehmahi-contact-challenge-v1')
+      .digest('hex');
+  }
   return process.env.NODE_ENV !== 'production' && !process.env.VERCEL_ENV ? developmentSecret : null;
 }
 

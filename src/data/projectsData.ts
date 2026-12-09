@@ -87,16 +87,16 @@ export const projectsData: Project[] = [
       'bge-reranker-v2-m3',
       'OpenVoiceV2 / IndicF5'
     ],
-    image: '/assets/images/optimized/ai-medical-assistant.webp',
+    image: '/assets/images/optimized/ai-medical-assistant.webp?v=2',
     imageAlt: 'Dr. Md. Momenul Islam bilingual clinical health intelligence interface screenshot',
     screenshots: [
       {
-        src: '/assets/images/optimized/ai-medical-assistant.webp',
+        src: '/assets/images/optimized/ai-medical-assistant.webp?v=2',
         alt: 'Dr. Md. Momenul Islam Health Info consultation interface showing grounded NHS passages, source cards, and neural voice tribute playback',
         label: 'Health Info & Voice'
       },
       {
-        src: '/assets/images/optimized/ai-medical-specs.webp',
+        src: '/assets/images/optimized/ai-medical-specs.webp?v=2',
         alt: 'Dr. Md. Momenul Islam Study Mode and architecture specifications modal showing 7,962 surgical chunks and 119 NHS chunks',
         label: 'Study & Specs'
       }

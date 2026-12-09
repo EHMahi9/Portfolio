@@ -94,8 +94,14 @@ const validLead = { name: 'Test Person', email: 'test@example.test', subject: 'I
   message: 'This is a valid test inquiry.' };
 
 test('contact validates fields before checking production challenge configuration', async (t) => {
-  environment(t, { NODE_ENV: 'production', VERCEL_ENV: 'production',
-    CONTACT_CHALLENGE_SECRET: undefined, TURNSTILE_SECRET_KEY: 'mock' });
+  environment(t, {
+    NODE_ENV: 'production',
+    VERCEL_ENV: 'production',
+    CONTACT_CHALLENGE_SECRET: undefined,
+    TURNSTILE_SECRET_KEY: undefined,
+    RESEND_API_KEY: undefined,
+    TELEGRAM_BOT_TOKEN: undefined,
+  });
   const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected fetch'); });
   const invalid = await contact({ method: 'POST', body: { ...validLead, projectUrl: 'https://[' } }, response());
   assert.equal(invalid.code, 400);
