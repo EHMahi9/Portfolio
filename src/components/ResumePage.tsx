@@ -108,10 +108,10 @@ export const ResumePage: React.FC<ResumePageProps> = ({ onBackToPortfolio }) => 
           <section className="resume-section">
             <h2 className="resume-section-title">TECHNICAL SKILLS</h2>
             <ul className="resume-skills-list">
-              <li><strong>Core Full-Stack:</strong> TypeScript, Next.js, React, Node.js, Express.js, FastAPI (Python), Tailwind CSS</li>
-              <li><strong>Security &amp; Verification:</strong> Role-Based Access Control (RBAC), JWT, Input/SSRF Guardrails, Vitest, pytest</li>
-              <li><strong>Databases &amp; Infra:</strong> PostgreSQL, MySQL, MongoDB, Docker, Vercel, Git / GitHub Actions</li>
-              <li><strong>Desktop &amp; Languages:</strong> Electron, KaTeX, PDF/XLSX Automation, Java / Spring Boot, C/C++</li>
+              <li><strong>Core Full-Stack:</strong> TypeScript, Next.js, React, Python, FastAPI, Node.js / Express, Tailwind CSS</li>
+              <li><strong>AI &amp; Voice Systems:</strong> Hybrid RAG (multilingual-e5-small, bge-reranker-v2-m3), OpenVoiceV2, IndicF5</li>
+              <li><strong>Security &amp; Verification:</strong> PBKDF2 / JWT RBAC, Atomic SQL Ledgers, Safety Triage, pytest, Vitest</li>
+              <li><strong>Databases &amp; Infra:</strong> PostgreSQL 16 (TLS), Alembic, Docker, Nginx, MySQL, MongoDB, Vercel</li>
             </ul>
           </section>
 
@@ -142,18 +142,19 @@ export const ResumePage: React.FC<ResumePageProps> = ({ onBackToPortfolio }) => 
               <div className="resume-entry-header">
                 <div className="resume-entry-title">
                   <strong>Dr. Md. Momenul Islam Health Assistant</strong>
-                  <span className="resume-entry-stack"> — React, TypeScript, FastAPI, Python, RAG</span>
+                  <span className="resume-entry-stack"> — React, TypeScript, FastAPI, PostgreSQL 16, Docker, RAG, OpenVoiceV2</span>
                 </div>
                 <div className="resume-entry-links">
+                  <a href="https://drmomenul.vercel.app/" target="_blank" rel="noopener noreferrer">Live App</a> |{' '}
                   <a href="https://www.ebnulhasanmahi.me/projects/dr-momenul-islam">Case Study</a> |{' '}
                   <a href="https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
-              <p className="resume-entry-sub">Evidence-grounded multilingual health information retrieval prototype</p>
+              <p className="resume-entry-sub">Live two-tier bilingual health info platform, RBAC surgical study mode &amp; neural voice tribute sidecar</p>
               <ul className="resume-bullets">
-                <li>Built deterministic retrieval grounded strictly in 119 curated NHS clinical passages across English, Bangla, and Banglish.</li>
-                <li>Enforced out-of-scope refusal protocols, emergency triage routing, and source provenance cards with unconstrained LLM generation disabled.</li>
-                <li>Designed responsive React + TypeScript interface backed by FastAPI (high-memory retrieval runs locally).</li>
+                <li>Built hybrid production platform pairing anonymous NHS Health Info (119 chunks, 14 topics in Bangla/Banglish/EN) with RBAC Surgical Study Mode (7,962 Ward Notes &amp; Bailey &amp; Love chunks, 5-turn atomic ledger).</li>
+                <li>Integrated OpenVoiceV2 + IndicF5 tribute voice sidecar behind Nginx real-IP rate limits, HSTS, no-store headers, and PostgreSQL 16 TLS migrations.</li>
+                <li>Hardened pre-retrieval 999 emergency gates, quote-bypass checks, and viva rubric evaluation verified across 120+ backend, safety, RBAC, and voice checks.</li>
               </ul>
             </div>
 

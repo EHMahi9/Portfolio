@@ -14,11 +14,39 @@ import { BackgroundEffects } from './components/BackgroundEffects';
 import { CaseStudyPage } from './components/case-study/CaseStudyPage';
 import { ResumePage } from './components/ResumePage';
 
-export const App: React.FC = () => {
-  // Current route pathname tracking (native HTML5 routing without heavy external router dependencies)
-  const [currentPath, setCurrentPath] = useState<string>(() => {
-    return typeof window !== 'undefined' ? window.location.pathname : '/';
-  });
+const origin = 'https://www.ebnulhasanmahi.me';
+const caseStudyPath = '/projects/dr-momenul-islam';
+
+function metadata(path: string, title: string, description: string, ogTitle = title) {
+  return { title, description, canonical: origin + path, ogTitle, ogDescription: description };
+}
+
+export const routeMetadata = {
+  '/': metadata('/', 'Ebnul Hasan Mahi — AI Systems & Full-Stack Engineer',
+    'Portfolio of Ebnul Hasan Mahi, AI systems and full-stack engineer. Explore projects, technical case studies, and engineering experience.'),
+  '/resume': metadata('/resume', 'Resume | Ebnul Hasan Mahi',
+    'Technical resume and engineering background of Ebnul Hasan Mahi, Full-Stack Developer and Software Engineering student.'),
+  [caseStudyPath]: metadata(caseStudyPath,
+    'Case Study: Dr. Md. Momenul Islam Health Assistant | Ebnul Hasan Mahi',
+    'In-depth engineering case study of an evidence-grounded health assistant prototype using NHS clinical guidance, multilingual semantic retrieval, and deterministic safety triage.',
+    'Case Study: Dr. Md. Momenul Islam Health Assistant')
+};
+
+export function normalizePath(pathname: string) {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  if (path === '/resume.html') return '/resume';
+  if (path === caseStudyPath + '.html') return caseStudyPath;
+  return path;
+}
+
+function readLocation() {
+  return { path: normalizePath(window.location.pathname), hash: window.location.hash };
+}
+
+export const App: React.FC<{ initialPath?: string }> = ({ initialPath }) => {
+  const [{ path: currentPath, hash }, setLocation] = useState(() =>
+    typeof window === 'undefined' ? { path: initialPath || '/', hash: '' } : readLocation()
+  );
 
   // Reading progress percentage (0 - 100) for the top progress bar
   const [scrollProgress, setScrollProgress] = useState<number>(0);
@@ -28,50 +56,45 @@ export const App: React.FC = () => {
   // Listen to popstate (browser back / forward button navigation)
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname);
+      setLocation(readLocation());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const isCaseStudy = currentPath.startsWith('/projects/dr-momenul-islam');
-  const isResume = currentPath === '/resume' || currentPath === '/resume.html' || currentPath.startsWith('/resume');
+  const isCaseStudy = currentPath === caseStudyPath;
+  const isResume = currentPath === '/resume';
+  const isHome = currentPath === '/';
 
-    // Client-side hash anchor redirect for legacy subroutes
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if (window.location.pathname === '/projects') {
-        window.history.replaceState(null, '', '/#projects');
-        const el = document.getElementById('projects');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else if (window.location.pathname === '/about') {
-        window.history.replaceState(null, '', '/#about');
-        const el = document.getElementById('about');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }
+    const meta = isCaseStudy ? routeMetadata[caseStudyPath] : isResume ? routeMetadata['/resume']
+      : isHome ? routeMetadata['/'] : metadata(currentPath, 'Page not found | Ebnul Hasan Mahi', 'The requested page could not be found.');
+    document.title = meta.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);
+    const tags = {
+      'meta[name="description"]': meta.description,
+      'meta[property="og:title"]': meta.ogTitle,
+      'meta[property="og:description"]': meta.ogDescription,
+      'meta[property="og:url"]': meta.canonical,
+      'meta[name="twitter:title"]': meta.ogTitle,
+      'meta[name="twitter:description"]': meta.ogDescription
+    };
+    for (const [selector, content] of Object.entries(tags)) {
+      document.querySelector(selector)?.setAttribute('content', content);
     }
-  }, []);
+  }, [currentPath, isCaseStudy, isResume, isHome]);
 
-  // Sync document title with active route
   useEffect(() => {
-    if (isCaseStudy) {
-      document.title = 'Case Study: Dr. Md. Momenul Islam Health Assistant | Ebnul Hasan Mahi';
-    } else if (isResume) {
-      document.title = 'Resume | Ebnul Hasan Mahi';
-    } else {
-      document.title = 'Ebnul Hasan Mahi — AI Systems & Full-Stack Engineer';
-    }
-  }, [currentPath, isCaseStudy, isResume]);
-
-  // Navigate helper
-  const navigateTo = (path: string) => {
-    window.history.pushState(null, '', path);
-    setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+    if (!isHome || !hash) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isHome, hash]);
 
   const handleBackToPortfolio = () => {
-    navigateTo('/#projects');
+    window.history.pushState(null, '', '/#projects');
+    setLocation(readLocation());
   };
 
   // Track window scroll for progress bar and back-to-top button
@@ -152,6 +175,7 @@ export const App: React.FC = () => {
       el.addEventListener('pointerleave', handlePointerLeave);
 
       cleanups.push(() => {
+        handlePointerLeave();
         el.removeEventListener('pointermove', handlePointerMove);
         el.removeEventListener('pointerleave', handlePointerLeave);
       });
@@ -160,7 +184,7 @@ export const App: React.FC = () => {
     return () => {
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, []);
+  }, [currentPath]);
 
   return (
     <>
@@ -185,7 +209,7 @@ export const App: React.FC = () => {
         <CaseStudyPage onBackToPortfolio={handleBackToPortfolio} />
       ) : isResume ? (
         <ResumePage onBackToPortfolio={handleBackToPortfolio} />
-      ) : (
+      ) : isHome ? (
         <>
           {/* Navigation Bar */}
           <Navbar />
@@ -206,6 +230,11 @@ export const App: React.FC = () => {
           {/* Footer */}
           <Footer />
         </>
+      ) : (
+        <main id="main">
+          <h1>Page not found</h1>
+          <a href="/">Back to portfolio</a>
+        </main>
       )}
 
       {/* Floating Back to Top Button */}

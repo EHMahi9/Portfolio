@@ -19,10 +19,18 @@ export const CaseStudyLinks: React.FC<CaseStudyLinksProps> = ({ onBackToPortfoli
 
           <div className="cs-links-actions">
             <a
-              href="/assets/media/flagship-demo.mp4"
+              href="https://drmomenul.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="button button-primary"
+            >
+              Open Live App
+            </a>
+            <a
+              href="/assets/media/flagship-demo.mp4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button button-secondary"
             >
               Watch Demo Video
             </a>

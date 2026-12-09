@@ -27,18 +27,18 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ onBackToPortfolio 
         {/* Project Meta Badges */}
         <div className="cs-hero-badges">
           <span className="cs-badge cs-badge-flagship">Flagship Project</span>
-          <span className="cs-badge cs-badge-clinical">Evidence-Grounded Assistant</span>
+          <span className="cs-badge cs-badge-clinical">Dual-Corpus Clinical &amp; Study AI</span>
           <span className="cs-badge cs-badge-status">
             <span className="cs-status-dot" aria-hidden="true" />
-            Runs Locally
+            Live Hybrid Deployment
           </span>
-          <span className="cs-badge cs-badge-diff">LLM-Free Rule-Based Retrieval</span>
+          <span className="cs-badge cs-badge-diff">Extractive RAG + Neural Voice</span>
         </div>
 
         {/* Title and Headline */}
         <h1 className="cs-hero-title">Dr. Md. Momenul Islam Health Assistant</h1>
         <p className="cs-hero-headline">
-          Evidence-grounded health information assistant (research prototype) — In memory of Dr. Md. Momenul Islam.
+          Two-tier evidence-grounded public Health Info, RBAC Surgical Study Mode &amp; Neural Voice Tribute — In memory of ডা. মো. মোমেনুল ইসলাম.
         </p>
 
         {/* Status line directly under title/headline */}
@@ -46,30 +46,38 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ onBackToPortfolio 
           fontSize: '1rem',
           lineHeight: 1.6,
           color: 'var(--text-secondary, #cbd5e1)',
-          background: 'rgba(148, 163, 184, 0.08)',
-          borderLeft: '4px solid #64748b',
+          background: 'rgba(16, 185, 129, 0.08)',
+          borderLeft: '4px solid #10b981',
           padding: '0.85rem 1.15rem',
           borderRadius: '6px',
           margin: '1.25rem 0'
         }}>
-          <strong>Status: runs locally.</strong> The retrieval pipeline (multilingual-e5-small embeddings + bge-reranker-v2-m3 cross-encoder) needs roughly 3 GB RAM, which exceeds free-tier hosting limits. Cloud deployment is pending. The recording below shows the full system running end to end; see the GitHub README for reproducible setup.
+          <strong>Live in hybrid production:</strong> Frontend hosted on Vercel (<a href="https://drmomenul.vercel.app/" target="_blank" rel="noopener noreferrer" style={{ color: '#34d399', textDecoration: 'underline' }}>drmomenul.vercel.app</a>) paired with a hardened self-hosted Dockerized FastAPI inference node, PostgreSQL 16 TLS database, Nginx real-IP edge gateway, and an OpenVoiceV2 / IndicF5 neural voice tribute sidecar.
         </p>
 
         {/* Supporting Description */}
         <p className="cs-hero-lead">
-          Dr. Md. Momenul Islam Health Assistant is a research prototype designed to provide
-          transparent, source-grounded guidance instead of unconstrained medical generation.
+          Dr. Md. Momenul Islam combines free anonymous NHS public guidance (Bangla, Banglish &amp; English)
+          with an authenticated 5-turn free Surgical Study Mode across 7,962 verified Ward Notes &amp; Bailey &amp; Love excerpts—built without unconstrained medical LLM generation.
         </p>
 
         {/* Action Buttons */}
         <div className="cs-hero-actions">
           <a
-            href="/assets/media/flagship-demo.mp4"
+            href="https://drmomenul.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="button button-primary"
           >
-            Watch demo (1:55)
+            Open Live App
+          </a>
+          <a
+            href="/assets/media/flagship-demo.mp4"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button button-secondary"
+          >
+            Watch Demo Video
           </a>
           <a
             href="https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam"
@@ -91,20 +99,20 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ onBackToPortfolio 
         {/* Quick Facts Grid */}
         <div className="cs-quick-specs">
           <div className="cs-spec-item">
-            <span className="cs-spec-label">Target Audience</span>
-            <strong className="cs-spec-value">Bangla, Banglish &amp; English Users</strong>
+            <span className="cs-spec-label">Product Architecture</span>
+            <strong className="cs-spec-value">Free Health Info + RBAC Study Mode</strong>
           </div>
           <div className="cs-spec-item">
-            <span className="cs-spec-label">Retrieval Architecture</span>
-            <strong className="cs-spec-value">Two-Stage (E5-Small + BGE Reranker)</strong>
+            <span className="cs-spec-label">Retrieval &amp; Voice Models</span>
+            <strong className="cs-spec-value">E5-Small + BGE Reranker + OpenVoiceV2</strong>
           </div>
           <div className="cs-spec-item">
-            <span className="cs-spec-label">Clinical Knowledge Base</span>
-            <strong className="cs-spec-value">14 NHS England Topics (119 Chunks)</strong>
+            <span className="cs-spec-label">Verified Knowledge Base</span>
+            <strong className="cs-spec-value">119 NHS Chunks + 7,962 Surgical Chunks</strong>
           </div>
           <div className="cs-spec-item">
-            <span className="cs-spec-label">Safety Handling</span>
-            <strong className="cs-spec-value">Deterministic Emergency Triage (999)</strong>
+            <span className="cs-spec-label">Safety &amp; Storage</span>
+            <strong className="cs-spec-value">999 Triage + PostgreSQL 16 TLS + CAS Ledger</strong>
           </div>
         </div>
       </div>

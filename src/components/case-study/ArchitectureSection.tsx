@@ -101,16 +101,16 @@ export const ArchitectureSection: React.FC = () => {
             <figure className="cs-figure">
               <img
                 src="/assets/images/optimized/ai-medical-assistant.webp"
-                alt="Dr. Md. Momenul Islam consultation interface showing multilingual consultation greeting, evidence first badge, and sample query triggers"
-                width={1500}
-                height={844}
+                alt="Dr. Md. Momenul Islam consultation interface showing bilingual NHS Health Info answer, source passages, and Father Voice Tribute playback bar"
+                width={1024}
+                height={958}
                 loading="lazy"
                 decoding="async"
                 className="cs-screen-img"
               />
               <figcaption className="cs-screen-caption">
-                <strong>Production Consultation Interface:</strong> Displays the bilingual disclaimer,
-                evidence-first mandate, and quick-inquiry symptom triggers for clinical evaluation.
+                <strong>Live Health Info &amp; Voice Tribute Interface:</strong> Displays grounded NHS England guidance,
+                expandable source passages, bilingual mode toggle, and synthesized OpenVoiceV2 + IndicF5 playback bar.
               </figcaption>
             </figure>
           </div>
@@ -119,16 +119,16 @@ export const ArchitectureSection: React.FC = () => {
             <figure className="cs-figure">
               <img
                 src="/assets/images/optimized/ai-medical-specs.webp"
-                alt="Dr. Md. Momenul Islam system architecture modal showing embedding dimensions, reranker specs, and verified NHS dataset chunk metrics"
-                width={1500}
-                height={844}
+                alt="Dr. Md. Momenul Islam system architecture and covered NHS topics modal showing retrieval contract and voice sidecar connection"
+                width={1024}
+                height={958}
                 loading="lazy"
                 decoding="async"
                 className="cs-screen-img"
               />
               <figcaption className="cs-screen-caption">
-                <strong>Architecture &amp; Specification Modal:</strong> Outlines model configurations,
-                chunking parameters, semantic vector dimensions, and latency profiles for clinical transparent auditing.
+                <strong>Topics &amp; Architecture Specifications Modal:</strong> Lists all 14 NHS first-aid topics,
+                Strategy 5 retrieval contract, live neural voice sidecar telemetry, and separated surgical study corpus scope.
               </figcaption>
             </figure>
           </div>

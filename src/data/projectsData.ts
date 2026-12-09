@@ -61,71 +61,74 @@ export const projectsData: Project[] = [
   {
     id: 'proj-dr-momenul',
     title: 'Dr. Md. Momenul Islam Health Assistant',
-    category: 'Evidence-Grounded Health Assistant (Research Prototype)',
-    badge: 'Research Prototype',
+    category: 'Evidence-Grounded Clinical Info, Surgical Study & Neural Voice Platform',
+    badge: 'Live',
     featured: true,
     featuredLevel: 'flagship',
-    role: 'Creator & Developer • In memory of Dr. Md. Momenul Islam',
-    shortDescription: 'Evidence-grounded health information assistant prototype built in memory of Dr. Md. Momenul Islam (retrieval pipeline runs in local high-memory environment).',
-    differentiator: 'Deterministic rule-based retrieval',
-    problem: 'People increasingly use general-purpose AI systems for health questions, but free-form generation risks ungrounded hallucinations without transparent clinical sources.',
-    solution: 'A safety-oriented medical information retrieval system built around trusted NHS clinical guidance, multilingual semantic retrieval, deterministic emergency triage, and transparent evidence cards. (Note: High-memory retrieval pipeline runs in local environment; cloud deployment pending).',
+    role: 'Creator & Full-Stack AI Engineer • In memory of Dr. Md. Momenul Islam',
+    shortDescription: 'Live two-tier healthcare and surgical education platform built in memory of Dr. Md. Momenul Islam — pairing free bilingual NHS Health Info (Bangla/Banglish/EN) with RBAC Study Mode across 7,962 surgical chunks and a neural tribute voice sidecar.',
+    differentiator: 'Dual-corpus extractive RAG + Neural Voice Tribute',
+    problem: 'General-purpose AI chatbots hallucinate unsafe clinical advice and fabricate citations, while medical learners lack grounded, source-separated surgical revision linked to trusted textbooks and senior clinicians.',
+    solution: 'A production-hardened hybrid system (Vercel React frontend + Dockerized FastAPI, PostgreSQL 16 TLS, Nginx gateway, and OpenVoiceV2/IndicF5 voice sidecar). Open anonymous Health Info answers 14 NHS England topics (119 chunks) in Bangla, Banglish, and English; authenticated Study Mode adds extractive synthesis across 7,962 Ward Note & Bailey & Love chunks with 5-turn atomic quota tracking and rubric grading.',
     features: [
-      'Deterministic rule-based medical retrieval strictly refusing to answer outside trusted sources',
-      'Curated NHS England knowledge base with 119 verified clinical passages',
-      'Multilingual semantic retrieval across Bangla, Banglish, and English',
-      'Deterministic evidence retrieval with source citation verification and zero generative hallucination risk'
+      'Two-tier architecture: always-free anonymous Health Info (119 NHS chunks) + RBAC Study Mode (7,962 surgical chunks)',
+      'Bilingual Bangla, Banglish & English semantic retrieval (multilingual-e5-small + bge-reranker-v2-m3) with 999 emergency triage',
+      'Atomic PostgreSQL 16 quota ledger, PBKDF2-SHA256 / JWT RBAC + revoked_tokens, quote-bypass-proof safety gates & viva rubric',
+      'OpenVoiceV2 + IndicF5 Father Voice Tribute sidecar behind Nginx real-IP rate limits, HSTS, no-store headers, and automated verification tests'
     ],
     technologies: [
       'React',
       'TypeScript',
       'FastAPI',
-      'RAG',
+      'PostgreSQL',
+      'Docker',
+      'Nginx',
       'multilingual-e5-small',
-      'bge-reranker-v2-m3'
+      'bge-reranker-v2-m3',
+      'OpenVoiceV2 / IndicF5'
     ],
     image: '/assets/images/optimized/ai-medical-assistant.webp',
-    imageAlt: 'Dr. Md. Momenul Islam evidence-grounded health information assistant interface screenshot',
+    imageAlt: 'Dr. Md. Momenul Islam bilingual clinical health intelligence interface screenshot',
     screenshots: [
       {
         src: '/assets/images/optimized/ai-medical-assistant.webp',
-        alt: 'Dr. Md. Momenul Islam evidence-grounded health information assistant consultation interface screenshot',
-        label: 'Assistant Interface'
+        alt: 'Dr. Md. Momenul Islam Health Info consultation interface showing grounded NHS passages, source cards, and neural voice tribute playback',
+        label: 'Health Info & Voice'
       },
       {
         src: '/assets/images/optimized/ai-medical-specs.webp',
-        alt: 'Dr. Md. Momenul Islam system architecture and clinical specifications modal screenshot',
-        label: 'Architecture & Specs'
+        alt: 'Dr. Md. Momenul Islam Study Mode and architecture specifications modal showing 7,962 surgical chunks and 119 NHS chunks',
+        label: 'Study & Specs'
       }
     ],
-    browserUrl: null,
+    browserUrl: 'drmomenul.vercel.app',
     demoVideoUrl: '/assets/media/flagship-demo.mp4',
-    deploymentStatus: 'local',
-    demoUrl: null,
+    deploymentStatus: 'live',
+    demoUrl: 'https://drmomenul.vercel.app/',
     githubUrl: 'https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam',
     caseStudyUrl: '/projects/dr-momenul-islam',
     isReversed: true,
     limitations: [
-      'Medical knowledge base is limited to the active curated corpus',
-      'NHS source passages are preserved in original English',
-      'Generative LLM output is disabled to eliminate hallucination risk',
-      'System is an information/education prototype, not an EHR or doctor replacement'
+      'Health Info corpus is strictly bounded to 14 verified NHS England topics (119 chunks); unindexed topics abstain cleanly',
+      'Unconstrained external medical generation remains intentionally disabled to prevent clinical hallucinations',
+      'Self-hosted GPU/CPU inference & PostgreSQL node runs behind an ephemeral Quick Tunnel during live demos (named tunnel pending)',
+      'Educational and public health guidance platform only — not an EHR, diagnostic engine, or licensed physician replacement'
     ],
     futureDirections: [
-      'Optional authentication and cross-device synchronization (Future)',
-      'Optional cloud backup for user session history (Future)',
-      'Expanded medical source governance across verified institutions (Future)',
-      'Constrained, evidence-bound generation with strict provenance verification (Future)'
+      'Permanent Cloudflare Named Tunnel / custom API domain for zero-rotation uptime across live backend restarts',
+      'Expanded verified source governance for localized Bangladesh clinical guidelines (DGHS protocols)',
+      'Dedicated GPU inference worker scaling for sub-second concurrent IndicF5 voice streaming',
+      'Constrained bilingual synthesis strictly grounded in retrieved NHS & surgical excerpts'
     ],
     challenges: [
-      'Eliminating generative AI hallucinations in medical queries through deterministic NHS source retrieval.',
-      'Normalizing and embedding phonetically transliterated Banglish (e.g., \'matha betha\', \'jor\') alongside formal English.',
-      'Managing heavy memory and compute requirements for cross-encoder rerankers on free cloud hosting.'
+      'Coordinating two isolated retrieval corpora (119 NHS chunks vs 7,962 Ward Notes & Bailey & Love chunks) inside bounded thread pools without starving DB connections.',
+      'Enforcing atomic race-free SQL compare-and-swap Study credit deductions and safety redirects without charging credits on clinical red-flags or weak retrieval.',
+      'Serving multilingual neural retrieval (~3 GB RAM) and voice cloning reliably via self-hosted Docker, PostgreSQL 16 TLS, Nginx real-IP limits, and Cloudflare edge.'
     ],
     futurePlans: [
-      'Expanding verified source governance to localized Bangladesh clinical guidance and hospital advisories.',
-      'Quantizing embedding models (INT8/ONNX) to enable lightweight serverless inference under 512MB RAM.',
-      'Adding voice speech-to-text queries in Bangla for non-literate community users.'
+      'Migrating Quick Tunnel ingress to a permanent custom API hostname with automated TLS renewal.',
+      'Adding Bangla DGHS public-health protocol ingestion under SHA-256 manifest governance.',
+      'Scaling Study Mode viva rubric feedback with structured domain checklists per surgical module.'
     ]
   },
   {

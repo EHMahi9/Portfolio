@@ -10,7 +10,10 @@ export const DemoSection: React.FC = () => {
             Demo
           </h2>
           <p className="cs-section-sub">
-            End-to-end recording of the full local Python retrieval pipeline and conversational interface.
+            Recorded pipeline walkthrough plus live hybrid deployment at{' '}
+            <a href="https://drmomenul.vercel.app/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+              drmomenul.vercel.app
+            </a>.
           </p>
         </div>
 

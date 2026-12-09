@@ -127,10 +127,9 @@ def generate_pdf(output_path):
     # 2. Professional Summary
     story.append(Paragraph("PROFESSIONAL SUMMARY", section_heading))
     summary_text = (
-        "Software Engineering student (CGPA: 3.67) with practical experience building responsive full-stack "
-        "web applications, secure authentication workflows, and relational/document database schemas. "
-        "Proficient in React, Next.js, Node.js, Express, MySQL, and WebSockets. "
-        "Committed to clean architecture, reliable engineering fundamentals, and practical software design."
+        "B.Sc. in Software Engineering undergraduate (DIU, CGPA: 3.67) building production web applications, "
+        "role-based healthcare scheduling platforms, and evidence-grounded AI &amp; voice systems using "
+        "TypeScript, Next.js, React, Python, FastAPI, PostgreSQL, and Docker."
     )
     story.append(Paragraph(summary_text, body_style))
     story.append(Spacer(1, 1))
@@ -138,11 +137,10 @@ def generate_pdf(output_path):
     # 3. Technical Skills
     story.append(Paragraph("TECHNICAL SKILLS", section_heading))
     skills = [
-        "<b>Languages:</b> JavaScript (ES6+), TypeScript, Java, Python, C/C++, SQL, HTML5, CSS3",
-        "<b>Frontend:</b> React.js, Next.js, Tailwind CSS, Responsive Design, Web Accessibility",
-        "<b>Backend & Auth:</b> Node.js, Express.js, Spring Boot, FastAPI, JWT, REST APIs, WebSockets",
-        "<b>Databases:</b> MySQL, PostgreSQL, MongoDB",
-        "<b>Tools & Concepts:</b> Git, GitHub, Postman, Vite, Vercel, Docker, OOP, Data Structures & Algorithms"
+        "<b>Core Full-Stack:</b> TypeScript, Next.js, React, Python, FastAPI, Node.js / Express, Tailwind CSS, SQL",
+        "<b>AI &amp; Voice Systems:</b> Hybrid RAG (multilingual-e5-small, bge-reranker-v2-m3), OpenVoiceV2, IndicF5",
+        "<b>Security &amp; Testing:</b> PBKDF2 / JWT RBAC, Atomic SQL Ledgers, Safety Triage, pytest, Vitest",
+        "<b>Databases &amp; Infra:</b> PostgreSQL 16 (TLS), Alembic, Docker, Nginx, MySQL, MongoDB, Vercel, GitHub Actions"
     ]
     for s in skills:
         story.append(Paragraph(s, bullet_style))
@@ -151,48 +149,44 @@ def generate_pdf(output_path):
     # 4. Featured Projects
     story.append(Paragraph("FEATURED PROJECTS", section_heading))
 
-    # Project 1: Dr. Md. Momenul Islam Health Assistant
+    # Project 1: Hospital Doctor Duty Roster
     p1_title = (
-        "<b>Dr. Md. Momenul Islam Health Assistant</b> | <i>React, TypeScript, FastAPI, Python, RAG</i> "
-        "— <a href=\"https://www.ebnulhasanmahi.me/projects/dr-momenul-islam\"><font color=\"#0284c7\"><u>Case Study</u></font></a> | "
-        "<a href=\"https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam\"><font color=\"#0284c7\"><u>GitHub</u></font></a>"
+        "<b>Hospital Doctor Duty Roster</b> | <i>React, TypeScript, FastAPI, PostgreSQL, Docker</i> "
+        "— <a href=\"https://hospital-doctor-duty-roster.vercel.app/\"><font color=\"#0284c7\"><u>Live Demo</u></font></a> | "
+        "<a href=\"https://github.com/EHMahi9/hospital-doctor-duty-roster\"><font color=\"#0284c7\"><u>GitHub</u></font></a>"
     )
     story.append(Paragraph(p1_title, body_bold))
-    story.append(Paragraph("Evidence-grounded health information assistant prototype — Built in memory of Dr. Md. Momenul Islam", sub_style))
-    story.append(Paragraph("&bull; Developed a multilingual health assistant interface addressing queries across English, Bangla, and Banglish.", bullet_style))
-    story.append(Paragraph("&bull; Grounded clinical guidance using curated NHS sources with transparent source provenance tracking and safety disclaimers.", bullet_style))
-    story.append(Paragraph("&bull; Implemented deterministic out-of-scope refusal protocols and emergency routing to avoid ungrounded generative advice.", bullet_style))
-    story.append(Paragraph("&bull; Built modern web interface; retrieval pipeline runs in local high-memory environment with full triage walkthrough.", bullet_style))
+    story.append(Paragraph("Constraint-based healthcare shift scheduling platform with clinic exports", sub_style))
+    story.append(Paragraph("&bull; Engineered conflict-free monthly doctor roster generation, fairness scoring, and leave workflows in PostgreSQL.", bullet_style))
+    story.append(Paragraph("&bull; Built white-label clinic letterhead PDF/Excel exports, replacement advisor suggestions, and WhatsApp digests.", bullet_style))
     story.append(Spacer(1, 2.5))
 
-    # Project 2: NoboGhat
+    # Project 2: Dr. Md. Momenul Islam Health Assistant
     p2_title = (
-        "<b>NoboGhat</b> | <i>Next.js, React, Java, Spring Boot, MySQL, JWT</i> "
-        "— <a href=\"https://noboghatbangladesh.vercel.app/\"><font color=\"#0284c7\"><u>Live Demo</u></font></a> | "
-        "<a href=\"https://github.com/EHMahi9/NoboGhat-Bangladesh\"><font color=\"#0284c7\"><u>GitHub</u></font></a>"
+        "<b>Dr. Md. Momenul Islam Health Assistant</b> | <i>React, TypeScript, FastAPI, PostgreSQL 16, Docker, RAG, OpenVoiceV2</i> "
+        "— <a href=\"https://drmomenul.vercel.app/\"><font color=\"#0284c7\"><u>Live App</u></font></a> | "
+        "<a href=\"https://www.ebnulhasanmahi.me/projects/dr-momenul-islam\"><font color=\"#0284c7\"><u>Case Study</u></font></a> | "
+        "<a href=\"https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam\"><font color=\"#0284c7\"><u>GitHub</u></font></a>"
     )
     story.append(Paragraph(p2_title, body_bold))
-    story.append(Paragraph("Decoupled inland waterway logistics & cargo booking platform", sub_style))
-    story.append(Paragraph("&bull; Developed a responsive, accessible frontend using Next.js and Tailwind CSS with server-side rendering.", bullet_style))
-    story.append(Paragraph("&bull; Engineered decoupled backend services with Java, Spring Boot, and MySQL for boat discovery and capacity-aware booking.", bullet_style))
-    story.append(Paragraph("&bull; Implemented live cargo capacity tracking and role-based access control for farmers, traders, and boat operators.", bullet_style))
+    story.append(Paragraph("Live two-tier bilingual health info platform, RBAC surgical study mode &amp; neural voice tribute", sub_style))
+    story.append(Paragraph("&bull; Paired always-free anonymous NHS Health Info (119 chunks, Bangla/Banglish/EN) with RBAC Study Mode across 7,962 surgical chunks.", bullet_style))
+    story.append(Paragraph("&bull; Integrated OpenVoiceV2 + IndicF5 voice sidecar, PostgreSQL 16 TLS, Nginx real-IP limits, and 120+ safety/RBAC/retrieval checks.", bullet_style))
     story.append(Spacer(1, 2.5))
 
-    # Project 3: HeliosTrack
+    # Project 3: Multi-AI Autonomous Council
     p3_title = (
-        "<b>HeliosTrack</b> | <i>React, Node.js, Express, MySQL, WebSockets, Chart.js</i> "
-        "— <a href=\"https://helios-track-distributed-solar-moni.vercel.app/\"><font color=\"#0284c7\"><u>Live Demo</u></font></a> | "
-        "<a href=\"https://github.com/EHMahi9/HeliosTrack---Distributed-Solar-Monitoring-System\"><font color=\"#0284c7\"><u>GitHub</u></font></a>"
+        "<b>Multi-AI Autonomous Council</b> | <i>Electron, TypeScript, React 19, Node.js, Security</i> "
+        "— <a href=\"https://github.com/EHMahi9/Multi-AI-Orchestrator\"><font color=\"#0284c7\"><u>GitHub</u></font></a>"
     )
     story.append(Paragraph(p3_title, body_bold))
-    story.append(Paragraph("Real-time distributed solar array monitoring dashboard with sub-second telemetry", sub_style))
-    story.append(Paragraph("&bull; Designed and built an enterprise telemetry dashboard featuring sub-second live telemetry streaming via WebSockets.", bullet_style))
-    story.append(Paragraph("&bull; Integrated interactive Chart.js grid and virtual battery controller to visualize distributed solar array performance.", bullet_style))
-    story.append(Paragraph("&bull; Connected Node.js API with Aiven Cloud MySQL database for reliable persistence and fast querying of inverter metrics.", bullet_style))
+    story.append(Paragraph("Desktop multi-model consensus workstation coordinating ChatGPT, Gemini, DeepSeek &amp; Claude", sub_style))
+    story.append(Paragraph("&bull; Built parallel fan-out, blind peer critique, and master synthesis with cross-framework DOM automation.", bullet_style))
+    story.append(Paragraph("&bull; Enforced allowlisted commands, canonical PathGuard containment, and 133 passing automated tests.", bullet_style))
     story.append(Spacer(1, 2))
 
     # 5. Education & Training
-    story.append(Paragraph("EDUCATION & TRAINING", section_heading))
+    story.append(Paragraph("EDUCATION &amp; TRAINING", section_heading))
     edu1_title = "<b>Bachelor of Science in Software Engineering</b> — Daffodil International University (DIU)"
     story.append(Paragraph(edu1_title, body_bold))
     story.append(Paragraph("Current CGPA: 3.67 | Expected Graduation: 2028", sub_style))
@@ -212,5 +206,6 @@ def generate_pdf(output_path):
     print(f"File Size: {file_size} bytes")
 
 if __name__ == '__main__':
-    out = r'D:\Code\Mahi Portfolio\public\assets\documents\resume.pdf'
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = os.path.join(repo_root, 'public', 'assets', 'documents', 'resume.pdf')
     generate_pdf(out)

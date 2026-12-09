@@ -7,18 +7,27 @@ const assert = (condition, message) => {
     if (!condition) throw new Error(message);
 };
 
-const html = read("index.html");
-const css = read("assets/styles/style.css");
+const css = read("public/assets/styles/style.css");
 const config = JSON.parse(read("vercel.json"));
 const globalHeaders = config.headers.find((entry) => entry.source === "/(.*)")?.headers || [];
 const headerMap = new Map(globalHeaders.map((header) => [header.key, header.value]));
 
-assert(!read("assets/scripts/contact.js").includes("mailto:"), "Contact JavaScript must not use mailto.");
 assert(css.includes("--nav-bg-dark") && css.includes("--card-bg-dark"), "Dark navbar and card tokens are missing.");
 assert(css.split("{").length === css.split("}").length, "CSS braces are unbalanced.");
-assert(headerMap.has("Content-Security-Policy"), "Content Security Policy is missing.");
+const csp = headerMap.get("Content-Security-Policy") || "";
+for (const directive of ["default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "form-action 'self'"]) {
+    assert(csp.split(";").map((part) => part.trim()).includes(directive), `Missing CSP directive: ${directive}`);
+}
+assert(headerMap.get("X-Content-Type-Options") === "nosniff", "Missing nosniff header.");
+assert(!headerMap.has("X-XSS-Protection"), "Deprecated X-XSS-Protection header is enabled.");
+assert(!config.rewrites.some(({ destination }) => destination === "/index.html"), "Unexpected home fallback rewrite.");
+assert(config.redirects.some(({ source, destination, statusCode }) =>
+    source === "/projects-dr-momenul-islam.html" && destination === "/projects/dr-momenul-islam" && statusCode === 301),
+"Legacy case-study redirect is missing.");
 assert(headerMap.has("Permissions-Policy"), "Permissions Policy is missing.");
-assert(fs.existsSync(path.join(root, "404.html")), "404 page is missing.");
-assert(fs.existsSync(path.join(root, "api", "contact.js")), "Contact API is missing.");
+assert(/404/i.test(read("public/404.html")), "Public 404 page is missing its status.");
+for (const endpoint of ["contact", "quick-audit"]) {
+    assert(typeof require(path.join(root, "api", endpoint)) === "function", `Invalid API handler: ${endpoint}`);
+}
 
 console.log("Portfolio verification checks passed.");

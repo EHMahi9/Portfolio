@@ -1,43 +1,21 @@
 const {
     assertSafePublicHttpUrl,
     enforceRateLimits,
+    requestPinned,
     getClientIp
 } = require("./_lib/security");
 
 const AUDIT_USER_AGENT = "MahiSecuritySnapshot/1.0 (+https://www.ebnulhasanmahi.me)";
 const CORS_PROBE_ORIGIN = "https://untrusted-audit-check.example";
 const SEVERITY_ORDER = { Critical: 0, High: 1, Medium: 2, Low: 3, Info: 4 };
-const MAX_BODY_CHARS = 131072;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 const TOKEN_PREFIX_PATTERN = /\b(sk_live_[0-9A-Za-z]{12,}|AIza[0-9A-Za-z_-]{35}|ghp_[0-9A-Za-z]{30,}|xox[baprs]-[0-9A-Za-z-]{10,})\b/;
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    const headers = new Headers(options.headers || {});
-    if (!headers.has("user-agent")) {
-        headers.set("user-agent", AUDIT_USER_AGENT);
-    }
-
-    try {
-        return await fetch(url, {
-            ...options,
-            headers,
-            redirect: "manual",
-            signal: controller.signal
-        });
-    } finally {
-        clearTimeout(timer);
-    }
-}
-
-async function readBoundedText(response, maxChars = MAX_BODY_CHARS) {
-    try {
-        const text = await response.text();
-        return text.length > maxChars ? text.slice(0, maxChars) : text;
-    } catch {
-        return "";
-    }
+function fetchWithTimeout(target, options = {}, timeoutMs = 5000) {
+    return requestPinned(target, {
+        ...options,
+        headers: { "User-Agent": AUDIT_USER_AGENT, ...options.headers }
+    }, timeoutMs);
 }
 
 function getRiskGrade(score) {
@@ -62,6 +40,14 @@ module.exports = async (request, response) => {
         }
     }
 
+    let initialTarget;
+    try {
+        initialTarget = await assertSafePublicHttpUrl(payload?.url);
+    } catch (err) {
+        return response.status(400).json({ error: err.message });
+    }
+
+    const initialUrl = initialTarget.url;
     const clientIp = getClientIp(request);
     const rateCheck = await enforceRateLimits({
         scope: "audit",
@@ -71,23 +57,16 @@ module.exports = async (request, response) => {
         dailyGlobalLimit: 100
     });
     if (!rateCheck.allowed) {
-        return response.status(429).json({ error: rateCheck.reason });
-    }
-
-    let initialUrl;
-    try {
-        initialUrl = await assertSafePublicHttpUrl(payload?.url);
-    } catch (err) {
-        return response.status(400).json({ error: err.message });
+        return response.status(rateCheck.unavailable ? 503 : 429).json({ error: rateCheck.reason });
     }
 
     const findings = [];
+    let finalTarget = initialTarget;
     let finalUrl = initialUrl;
     let mainResponse;
-    const startedAt = Date.now();
 
     try {
-        mainResponse = await fetchWithTimeout(initialUrl.href, { method: "GET" }, 5000);
+        mainResponse = await fetchWithTimeout(initialTarget, { method: "GET" }, 5000);
 
         if (REDIRECT_STATUSES.has(mainResponse.status)) {
             const locationHeader = mainResponse.headers.get("location");
@@ -95,7 +74,8 @@ module.exports = async (request, response) => {
                 let resolvedRedirect;
                 try {
                     resolvedRedirect = new URL(locationHeader, initialUrl.href);
-                    finalUrl = await assertSafePublicHttpUrl(resolvedRedirect.href);
+                    finalTarget = await assertSafePublicHttpUrl(resolvedRedirect.href);
+                    finalUrl = finalTarget.url;
                 } catch (redirectErr) {
                     return response.status(400).json({
                         error: `Redirect target rejected by security policy: ${redirectErr.message}`
@@ -112,8 +92,7 @@ module.exports = async (request, response) => {
                     });
                 }
 
-                await readBoundedText(mainResponse, 1024);
-                mainResponse = await fetchWithTimeout(finalUrl.href, { method: "GET" }, 5000);
+                mainResponse = await fetchWithTimeout(finalTarget, { method: "GET" }, 5000);
             }
         }
     } catch (err) {
@@ -123,10 +102,10 @@ module.exports = async (request, response) => {
         return response.status(502).json({ error: message });
     }
 
-    const ttfbMs = Date.now() - startedAt;
+    const ttfbMs = mainResponse.headerTime;
     const contentType = (mainResponse.headers.get("content-type") || "").toLowerCase();
     const isHtmlOrText = contentType.includes("text/") || contentType.includes("json") || !contentType;
-    const bodyText = isHtmlOrText ? await readBoundedText(mainResponse) : "";
+    const bodyText = isHtmlOrText ? mainResponse.body : "";
 
     if (finalUrl.protocol === "http:") {
         findings.push({
@@ -235,10 +214,10 @@ module.exports = async (request, response) => {
     }
 
     // Passive auxiliary probes against finalOrigin
-    const origin = finalUrl.origin;
+    const probeTarget = (pathname) => ({ ...finalTarget, url: new URL(pathname, finalUrl.origin) });
     const [corsResult, gitResult, openapiResult] = await Promise.allSettled([
         fetchWithTimeout(
-            `${origin}/`,
+            probeTarget("/"),
             {
                 method: "OPTIONS",
                 headers: {
@@ -248,15 +227,14 @@ module.exports = async (request, response) => {
             },
             3000
         ),
-        fetchWithTimeout(`${origin}/.git/HEAD`, { method: "GET" }, 3000),
-        fetchWithTimeout(`${origin}/openapi.json`, { method: "GET" }, 3000)
+        fetchWithTimeout(probeTarget("/.git/HEAD"), { method: "GET" }, 3000),
+        fetchWithTimeout(probeTarget("/openapi.json"), { method: "GET" }, 3000)
     ]);
 
     if (corsResult.status === "fulfilled") {
         const corsRes = corsResult.value;
         const acao = (corsRes.headers.get("access-control-allow-origin") || "").trim();
         const acac = (corsRes.headers.get("access-control-allow-credentials") || "").trim().toLowerCase();
-        await readBoundedText(corsRes, 1024);
 
         if (acao === CORS_PROBE_ORIGIN) {
             findings.push({
@@ -274,7 +252,7 @@ module.exports = async (request, response) => {
     if (gitResult.status === "fulfilled") {
         const gitRes = gitResult.value;
         if (gitRes.status === 200) {
-            const gitText = await readBoundedText(gitRes, 512);
+            const gitText = gitRes.body.slice(0, 512);
             if (/^ref:\s*refs\//i.test(gitText.trim())) {
                 findings.push({
                     id: "LIVE-GIT-01",
@@ -284,8 +262,6 @@ module.exports = async (request, response) => {
                     detail: "Public GET /.git/HEAD returned a valid Git ref pointer, risking source code exposure."
                 });
             }
-        } else {
-            await readBoundedText(gitRes, 256);
         }
     }
 
@@ -293,7 +269,7 @@ module.exports = async (request, response) => {
         const apiRes = openapiResult.value;
         const apiCt = (apiRes.headers.get("content-type") || "").toLowerCase();
         if (apiRes.status === 200 && apiCt.includes("json")) {
-            const apiText = await readBoundedText(apiRes, 4096);
+            const apiText = apiRes.body.slice(0, 4096);
             if (/"(openapi|swagger)"\s*:/.test(apiText)) {
                 findings.push({
                     id: "LIVE-API-01",
@@ -303,8 +279,6 @@ module.exports = async (request, response) => {
                     detail: "Machine-readable API schema is publicly accessible without authentication or gateway filtering."
                 });
             }
-        } else {
-            await readBoundedText(apiRes, 256);
         }
     }
 

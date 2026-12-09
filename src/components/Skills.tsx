@@ -34,13 +34,14 @@ export const Skills: React.FC = () => {
           {/* Card 2: Database & Persistence */}
           <article className="skill-card" data-tilt>
             <p className="card-kicker">Data, Search &amp; Infrastructure</p>
-            <h3>Relational schemas, Docker &amp; retrieval pipelines</h3>
+            <h3>Relational schemas, Docker &amp; Hybrid RAG pipelines</h3>
             <div className="tag-list">
-              <span>PostgreSQL</span>
-              <span>MySQL</span>
-              <span>MongoDB</span>
+              <span>PostgreSQL 16</span>
+              <span>Python</span>
               <span>Docker</span>
-              <span>ONNX / E5 RAG</span>
+              <span>Nginx</span>
+              <span>E5 + BGE RAG</span>
+              <span>MySQL / MongoDB</span>
             </div>
           </article>
 
@@ -50,8 +51,8 @@ export const Skills: React.FC = () => {
             <h3>Automated testing, RBAC &amp; safety gates</h3>
             <div className="tag-list">
               <span>pytest / Vitest</span>
-              <span>Role-Based Access</span>
-              <span>JWT &amp; Validation</span>
+              <span>RBAC &amp; JWT</span>
+              <span>Atomic Ledgers</span>
               <span>AI EvalOps</span>
             </div>
           </article>

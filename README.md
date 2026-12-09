@@ -1,74 +1,52 @@
 # Ebnul Hasan Mahi — Software Engineering Portfolio
 
-A modern, production-grade developer portfolio for **Ebnul Hasan Mahi**, a Software Engineering student and Full-Stack Developer based in Dhaka, Bangladesh.
+A production developer portfolio for **Ebnul Hasan Mahi**, a Software Engineering undergraduate (DIU) and Full-Stack & AI Systems Engineer based in Dhaka, Bangladesh.
 
-Built with **React 18, TypeScript, and Vite**, designed with an emphasis on systems architecture, production engineering, performance, accessibility, and clean product presentation.
+Built with **React 18, TypeScript, Vite, and Vercel Serverless Functions**, highlighting verified full-stack products, deterministic AI/RAG engineering, security hardening, and automated test coverage.
 
 ---
 
 ## Featured Engineering Projects
 
-### 1. [Dr. Md. Momenul Islam](https://www.ebnulhasanmahi.me/projects/dr-momenul-islam) *(Flagship)*
-- **Domain**: Clinical Health Intelligence & Retrieval Systems
-- **Core Stack**: React, TypeScript, FastAPI, multilingual-e5-small, bge-reranker-v2-m3
-- **Summary**: An evidence-grounded health information assistant designed for Bangla, Banglish, and English users. Features an LLM-free production retrieval pipeline over verified NHS England clinical guidance, deterministic safety triage, and transparent evidence cards. Includes a dedicated in-app engineering case study with interactive system architecture tabs, query lifecycles, latency breakdowns, and safety matrices.
-
-### 2. [NoboGhat](https://noboghatbangladesh.vercel.app/)
-- **Domain**: Logistics & Booking Platform
-- **Core Stack**: Java, Spring Boot, MySQL, JavaScript, JWT
-- **Summary**: Decoupled inland waterway logistics platform with live cargo capacity tracking to mathematically prevent overbooking, role-based access control (Farmers, Traders, Boat Owners), and stateless JWT authentication.
-
-### 3. [Hospital Doctor Duty Roster](https://hospital-doctor-duty-roster.vercel.app/)
+### 1. [Hospital Doctor Duty Roster](https://hospital-doctor-duty-roster.vercel.app/)
 - **Domain**: Healthcare Operations & Scheduling
 - **Core Stack**: React, TypeScript, FastAPI, PostgreSQL, Docker
-- **Summary**: Production scheduling system featuring automated shift conflict detection, leave management workflows, and PostgreSQL relational schema with migrations.
+- **Summary**: Production scheduling platform featuring constraint-based shift conflict resolution, fairness scoring, leave workflows, clinic PDF/XLSX exports, and PostgreSQL schema migrations.
 
-### 4. [HeliosTrack](https://helios-track-distributed-solar-moni.vercel.app/)
-- **Domain**: Distributed Solar Fleet Monitoring
-- **Core Stack**: JavaScript, Node.js, WebSockets (Socket.io), MySQL, Chart.js
-- **Summary**: Real-time solar array monitoring dashboard with sub-second WebSocket telemetry, virtual battery controller, dynamic Chart.js analytics, and floating toast alert pipelines.
+### 2. [Dr. Md. Momenul Islam Health Assistant](https://drmomenul.vercel.app/) *(Flagship)*
+- **Domain**: Bilingual Clinical Information, Surgical Study & Neural Voice AI
+- **Live App & Case Study**: [`drmomenul.vercel.app`](https://drmomenul.vercel.app/) · [Architecture Case Study](https://www.ebnulhasanmahi.me/projects/dr-momenul-islam)
+- **Core Stack**: React, TypeScript, FastAPI, PostgreSQL 16 TLS, Docker, Nginx, `multilingual-e5-small`, `bge-reranker-v2-m3`, `OpenVoiceV2`, `IndicF5`
+- **Summary**: Hybrid live platform combining free anonymous public NHS guidance (`14` topics, `119` chunks across Bangla, Banglish & English) with RBAC-gated Extractive Surgical Study Mode (`7,962` chunks from Ward Notes & Bailey & Love, 5-turn atomic SQL quota ledger) and a neural voice tribute sidecar—backed by 120+ automated safety, RBAC, retrieval, and voice tests.
 
-### Supporting Work: [PowerPulse BD](https://power-pulse-bd.vercel.app/#/dashboard)
-- **Domain**: Energy Monitoring & Calculations
-- **Core Stack**: Node.js, Express, Vanilla JS, REST API, Chart.js
-- **Summary**: Modular dashboard for regional power outage feeds and a solar backup battery calculation engine.
+### 3. [Multi-AI Autonomous Council](https://github.com/EHMahi9/Multi-AI-Orchestrator)
+- **Domain**: AI Orchestration & Verification Cockpit
+- **Core Stack**: Electron, TypeScript, React 19, Node.js, Security
+- **Summary**: Desktop workstation coordinating ChatGPT, Gemini, DeepSeek, and Claude in a blind cross-critique Council-MoA with canonical `PathGuard` containment and 133 passing automated tests.
+
+### Supporting Projects
+- **[NoboGhat](https://noboghatbangladesh.vercel.app/):** Inland waterway logistics platform (Next.js, Spring Boot, MySQL, JWT) with row-locked cargo capacity tracking.
+- **[StudyPDF](https://github.com/EHMahi9/StudyPDF):** Client-side Markdown/KaTeX/Bengali-shaped Active Recall PDF engine verified by 53 automated Vitest tests.
+- **[HeliosTrack](https://helios-track-distributed-solar-moni.vercel.app/):** Real-time solar telemetry dashboard (Node.js, Socket.io 5s updates, MySQL, Chart.js).
 
 ---
 
-## Technical Stack & Architecture
+## Technical Architecture
 
-- **Frontend**: React 18, TypeScript, Vite
-- **Typography**: Inter (Body & Headings) + JetBrains Mono (Technical Data & Badges) via Google Fonts with zero-FOUC preconnects
-- **Styling**: Modern CSS Design System (Custom Properties, BEM-inspired modularity, dark/light theme tokens, responsive clamp-based typography)
-- **Visuals**: Flat, straight, orthogonal browser mockups with interactive screenshot switchers (no skewed 3D tilt or artificial distortion)
-- **Stability**: Subpixel-anchored character slot glitch decryption effect with 0.00px layout shift
-- **Routing**: Zero-dependency declarative history router supporting `/` and `/projects/dr-momenul-islam` case study
-- **Deployment**: Vercel static hosting with strict Content Security Policy (CSP) and security headers
+- **Frontend**: React 18, TypeScript, Vite with SSR prerendering (`scripts/prerender-routes.cjs`) for `/`, `/resume`, and `/projects/dr-momenul-islam`
+- **Typography & Styling**: Inter + JetBrains Mono, custom CSS property system with light/dark persistence
+- **API & Security**: Hardened serverless handlers (`api/contact.js`, `api/quick-audit.js`) with SSRF DNS/IP validation, bounded response streaming, rate limiting, Turnstile verification, and strict CSP/security headers (`vercel.json`)
 
 ---
 
 ## Development & Verification
 
-### Prerequisites
-- Node.js (v18+)
-- npm
-
-### Commands
-
 ```bash
-# Install dependencies
 npm install
-
-# Start Vite local development server
 npm run dev
-
-# Run automated portfolio verification checks
 npm test
-
-# Type-check and produce production bundle
+node --test tools/api-security.test.js
 npm run build
-
-# Preview production build locally
 npm run preview
 ```
 
@@ -77,4 +55,3 @@ npm run preview
 ## License & Attribution
 
 Designed and developed by **Ebnul Hasan Mahi**.
-All project trademarks, clinical guidance references, and brand assets are property of their respective creators.

@@ -114,13 +114,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   <strong>Frontend &amp; UI:</strong> React, Next.js, Vite, Tailwind CSS, Responsive &amp; Accessible Design (a11y)
                 </div>
                 <div>
-                  <strong>Backend &amp; APIs:</strong> FastAPI, Node.js, Express.js, REST APIs, WebSockets, JWT Authentication
+                  <strong>Backend, AI &amp; Voice:</strong> FastAPI, Python, Hybrid RAG (E5-Small, BGE Reranker), OpenVoiceV2 / IndicF5, Node.js, Express.js
                 </div>
                 <div>
-                  <strong>Databases &amp; Cloud:</strong> PostgreSQL, Neon Serverless, MySQL, Supabase, Redis, Docker, Vercel, Render
+                  <strong>Databases &amp; Infra:</strong> PostgreSQL 16 (TLS), Alembic, Docker, Nginx, MySQL, MongoDB, Vercel
                 </div>
                 <div>
-                  <strong>Testing &amp; DevOps:</strong> Automated Integration &amp; Regression Testing, Vitest, Pytest, Git, GitHub Actions
+                  <strong>Verification &amp; Security:</strong> PBKDF2 / JWT RBAC, Atomic SQL Ledgers, pytest, Vitest, Git, GitHub Actions
                 </div>
               </div>
             </section>
@@ -150,17 +150,18 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 <div className="resume-entry-header">
                   <div className="resume-entry-title">
                     <strong>Dr. Md. Momenul Islam Health Assistant</strong>
-                    <span className="resume-entry-stack"> — React, TypeScript, FastAPI, Python, RAG</span>
+                    <span className="resume-entry-stack"> — React, TypeScript, FastAPI, PostgreSQL 16, Docker, RAG, OpenVoiceV2</span>
                   </div>
                   <div className="resume-entry-links">
+                    <a href="https://drmomenul.vercel.app/" target="_blank" rel="noopener noreferrer">Live App</a> |{' '}
                     <a href="/projects/dr-momenul-islam">Case Study</a> |{' '}
                     <a href="https://github.com/EHMahi9/Dr.-Md.-Momenul-Islam" target="_blank" rel="noopener noreferrer">GitHub</a>
                   </div>
                 </div>
-                <p className="resume-entry-sub">Evidence-grounded multilingual clinical information retrieval prototype</p>
+                <p className="resume-entry-sub">Live two-tier bilingual health info platform, RBAC surgical study mode &amp; neural voice tribute sidecar</p>
                 <ul className="resume-bullets">
-                  <li>Built deterministic retrieval grounded in 119 curated NHS clinical passages across English, Bangla, and Banglish.</li>
-                  <li>Enforced out-of-scope refusal protocols, emergency triage routing, and source provenance with zero hallucination risk.</li>
+                  <li>Built hybrid production platform pairing anonymous NHS Health Info (119 chunks, Bangla/Banglish/EN) with RBAC Study Mode (7,962 surgical chunks, 5-turn atomic ledger).</li>
+                  <li>Integrated OpenVoiceV2 + IndicF5 tribute voice sidecar, PostgreSQL 16 TLS, Nginx real-IP gateway, and 120+ automated safety, RBAC, and retrieval tests.</li>
                 </ul>
               </div>
 

@@ -71,34 +71,32 @@ export const RetrievalSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Curated Clinical Knowledge Base */}
+        {/* Curated Clinical & Surgical Knowledge Bases */}
         <div className="cs-card cs-card-highlight">
           <div className="cs-kb-header">
             <div>
-              <p className="cs-eyebrow">Constrained Knowledge Corpus</p>
-              <h3>Curated NHS England Clinical Corpus</h3>
+              <p className="cs-eyebrow">Dual Constrained Knowledge Corpora</p>
+              <h3>NHS England Public Corpus + Surgical Study Corpus</h3>
             </div>
             <div className="cs-kb-stats">
               <div className="cs-kb-stat">
-                <span className="num">14</span>
-                <span className="lbl">Verified Topics</span>
+                <span className="num">119</span>
+                <span className="lbl">NHS Clinical Chunks (14 Topics)</span>
               </div>
               <div className="cs-kb-stat">
-                <span className="num">119</span>
-                <span className="lbl">Clinical Chunks</span>
+                <span className="num">7,962</span>
+                <span className="lbl">Surgical Ward &amp; Textbook Chunks</span>
               </div>
             </div>
           </div>
           <p>
-            Unlike search-augmented bots that pull unvetted forum discussions or commercial blogs,
-            Dr. Md. Momenul Islam operates on a strictly closed, verified corpus extracted from official
-            <strong> NHS England clinical guidelines</strong>.
+            Free <strong>Health Info Mode</strong> retrieves strictly from 119 SHA-256 verified passages across 14
+            <strong> NHS England clinical guidelines</strong>. Authenticated <strong>Surgical Study Mode</strong> queries a
+            separate 7,962-chunk corpus combining Dr. Md. Momenul Islam&rsquo;s Ward Notes and <em>Bailey &amp; Love&rsquo;s Short Practice of Surgery</em>
+            by exact dense row index (with minimum relevance filtering so out-of-scope prompts abstain at 0 credit cost).
           </p>
           <p>
-            Topics cover acute community concerns, including fever management, diarrhea and rehydration,
-            chest pain identification, asthma exacerbations, and pediatric warning signs.
-            <strong> The system does not claim universal medical knowledge</strong>; if a query falls outside the
-            indexed corpus, the assistant transparently reports that verified evidence is unavailable rather than guessing.
+            Neither mode fabricates uncited medical advice; both enforce pre-retrieval clinical safety triage and provenance-locked citations.
           </p>
         </div>
       </div>

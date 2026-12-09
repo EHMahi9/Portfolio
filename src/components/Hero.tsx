@@ -71,7 +71,7 @@ export const Hero: React.FC = () => {
   const roles = [
     'Full-Stack & AI Systems Engineer',
     'Next.js, React & FastAPI Developer',
-    'B.Sc. in Software Engineering (DIU)'
+    'Clinical & Surgical AI Systems Engineer'
   ];
   const [roleIndex, setRoleIndex] = useState(0);
 

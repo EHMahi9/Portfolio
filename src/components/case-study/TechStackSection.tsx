@@ -7,42 +7,38 @@ interface TechCategory {
 
 const techStackData: TechCategory[] = [
   {
-    category: 'Frontend Engineering',
+    category: 'Frontend & Bilingual UI',
     items: [
-      { name: 'React', description: 'Declarative component hierarchy with zero heavy state library bloat' },
-      { name: 'TypeScript', description: 'Strict typing across medical query models and UI states' },
-      { name: 'Vite', description: 'Optimized bundler providing fast HMR and lightweight production chunks' },
-      { name: 'Tailwind CSS', description: 'Utility-first styling powering the responsive assistant interface' }
+      { name: 'React & TypeScript', description: 'Strict typed two-mode shell (Health Info & Study Mode) with AbortController timeouts' },
+      { name: 'Vite & Tailwind CSS', description: 'Lightweight responsive UI with Auto/Bangla/EN switcher and light/dark themes' }
     ]
   },
   {
-    category: 'Backend & Inference API',
+    category: 'Backend, Auth & Data',
     items: [
-      { name: 'Python', description: 'Core language for ML inference, tokenization, and vector manipulation' },
-      { name: 'FastAPI', description: 'High-throughput async web framework with automatic OpenAPI documentation' }
+      { name: 'Python & FastAPI', description: 'Bounded thread-pool retrieval execution, security middleware (HSTS, no-store), and RBAC APIs' },
+      { name: 'PostgreSQL 16 TLS & Alembic', description: 'PBKDF2-SHA256 accounts, revoked JWT tracking, and atomic compare-and-swap Study quota ledger' }
     ]
   },
   {
-    category: 'AI & Semantic Retrieval',
+    category: 'Dual RAG & Neural Voice',
     items: [
-      { name: 'multilingual-e5-small', description: 'Dense sentence embedding supporting Bangla, Banglish, and English' },
-      { name: 'bge-reranker-v2-m3', description: 'Cross-encoder model for high-precision query-passage relevance scoring' }
+      { name: 'multilingual-e5-small + bge-reranker-v2-m3', description: 'SHA-256 verified offline snapshots across 119 NHS + 7,962 surgical chunks' },
+      { name: 'OpenVoiceV2 & IndicF5 Sidecar', description: 'Calibrated F0 voice tribute synthesis behind Nginx /voice-api/ with explicit AI attribution' }
     ]
   },
   {
     category: 'Knowledge & Safety Governance',
     items: [
-      { name: 'NHS England Guidance', description: 'Curated corpus of 14 verified topics across 119 clinical chunks' },
-      { name: 'Deterministic Triage Engine', description: 'Pattern-matched emergency escalation overriding standard retrieval' },
-      { name: 'Generation: Disabled', description: 'Zero external LLM calls (OpenAI, Gemini, Claude intentionally suppressed)' }
+      { name: 'NHS & Surgical Corpora', description: 'Strictly separated 14 NHS public topics and Ward Notes / Bailey & Love references' },
+      { name: 'Deterministic Safety Gates', description: 'Pre-retrieval 999 escalation, quote-bypass-proof 1st-person symptom block, and zero generative LLM' }
     ]
   },
   {
-    category: 'Persistence & Infrastructure',
+    category: 'Infrastructure & Verification',
     items: [
-      { name: 'localStorage', description: 'Client-side encrypted-ready session persistence with zero cloud tracking' },
-      { name: 'Vercel', description: 'Global CDN edge deployment for the frontend application' },
-      { name: 'Docker & Tailscale Funnel', description: 'Containerized self-hosted inference node with secure TLS mesh tunneling' }
+      { name: 'Docker, Nginx & Cloudflare Tunnel', description: 'Real-IP gateway rate limiting (CF-Connecting-IP), backup/restore drills, and Vercel edge UI' },
+      { name: 'Automated Test Suites', description: '120+ automated checks across RBAC, Study quota atomicity, safety gates, migrations, and voice API' }
     ]
   }
 ];

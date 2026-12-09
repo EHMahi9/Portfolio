@@ -22,10 +22,6 @@
                     "value": "DENY"
                 },
                 {
-                    "key": "X-XSS-Protection",
-                    "value": "1; mode=block"
-                },
-                {
                     "key": "Content-Security-Policy",
                     "value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'self' https://challenges.cloudflare.com; img-src 'self' data:; object-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://challenges.cloudflare.com; upgrade-insecure-requests"
                 },
@@ -36,11 +32,11 @@
             ]
         },
         {
-            "source": "/assets/images/optimized/(.*)",
+            "source": "/assets/images/(.*)",
             "headers": [
                 {
                     "key": "Cache-Control",
-                    "value": "public, max-age=31536000, immutable"
+                    "value": "public, max-age=86400, must-revalidate"
                 }
             ]
         },
@@ -64,6 +60,11 @@
         }
     ],
     "redirects": [
+        {
+            "source": "/projects-dr-momenul-islam.html",
+            "destination": "/projects/dr-momenul-islam",
+            "statusCode": 301
+        },
         {
             "source": "/projects",
             "destination": "/#projects",
@@ -113,10 +114,6 @@
         {
             "source": "/projects/dr-momenul-islam.html",
             "destination": "/projects/dr-momenul-islam/index.html"
-        },
-        {
-            "source": "/((?!assets/|api/|.*\\..*).*)",
-            "destination": "/index.html"
         }
     ]
 }

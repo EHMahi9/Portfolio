@@ -3,9 +3,9 @@ import React from 'react';
 export const StatsBand: React.FC = () => {
   const stats = [
     { count: '3', label: 'Core flagship systems' },
-    { count: '133+', label: 'Automated tests passing' },
-    { count: '100%', label: 'Test-verified deliveries' },
-    { count: '$0', label: 'Cloud-bloat overhead' }
+    { count: '250+', label: 'Verified automated tests' },
+    { count: '7,962+', label: 'Grounded clinical & surgical chunks' },
+    { count: '$0', label: 'Cloud-bloat API overhead' }
   ];
 
   return (

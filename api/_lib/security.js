@@ -1,12 +1,16 @@
 const crypto = require('node:crypto');
 const dns = require('node:dns/promises');
+const http = require('node:http');
+const https = require('node:https');
 const net = require('node:net');
 
 const inMemoryBuckets = new Map();
 
 function getClientIp(request) {
   return (
-    request.headers?.['x-forwarded-for']?.split(',')[0].trim() ||
+    ['x-real-ip', 'x-vercel-forwarded-for', 'x-forwarded-for']
+      .map((name) => String(request.headers?.[name] || '').split(',')[0].trim())
+      .find((value) => net.isIP(value)) ||
     request.socket?.remoteAddress ||
     'unknown'
   );
@@ -16,14 +20,17 @@ function sha256(value) {
   return crypto.createHash('sha256').update(String(value)).digest('hex');
 }
 
+const developmentSecret = crypto.randomBytes(32);
+
 function getChallengeSecret() {
   if (process.env.CONTACT_CHALLENGE_SECRET) {
     return process.env.CONTACT_CHALLENGE_SECRET;
   }
-  return sha256(process.env.VERCEL_URL || 'mahi-portfolio-challenge-secret-v1');
+  return process.env.NODE_ENV !== 'production' && !process.env.VERCEL_ENV ? developmentSecret : null;
 }
 
 function createChallengeToken(nowMs = Date.now()) {
+  if (!getChallengeSecret()) return null;
   const nonce = crypto.randomBytes(8).toString('hex');
   const payload = `${nowMs}.${nonce}`;
   const sig = crypto.createHmac('sha256', getChallengeSecret()).update(payload).digest('hex');
@@ -32,6 +39,7 @@ function createChallengeToken(nowMs = Date.now()) {
 
 function verifyChallengeToken(token, options = {}) {
   const { minAgeMs = 3000, maxAgeMs = 2 * 60 * 60 * 1000, nowMs = Date.now() } = options;
+  if (!getChallengeSecret()) return { ok: false, unavailable: true, reason: 'Form security is unavailable.' };
   if (typeof token !== 'string') {
     return { ok: false, reason: 'Missing form security token. Please wait 3 seconds and retry.' };
   }
@@ -59,13 +67,15 @@ function verifyChallengeToken(token, options = {}) {
   if (ageMs > maxAgeMs) {
     return { ok: false, reason: 'Form session expired. Please refresh or click send again.' };
   }
-  return { ok: true };
+  return { ok: true, nonce, expiresAt: Number(issuedRaw) + maxAgeMs };
 }
 
 async function verifyTurnstile(token, ip) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
-    return { ok: true, enforced: false };
+    return process.env.VERCEL_ENV === 'production'
+      ? { ok: false, unavailable: true, reason: 'Human verification is unavailable.' }
+      : { ok: true, enforced: false };
   }
   if (typeof token !== 'string' || !token.trim()) {
     return { ok: false, enforced: true, reason: 'Please complete the human verification check.' };
@@ -88,7 +98,8 @@ async function verifyTurnstile(token, ip) {
       return { ok: false, enforced: true, reason: 'Human verification service rejected request.' };
     }
     const data = await res.json();
-    if (!data?.success) {
+    if (data?.success !== true || (process.env.TURNSTILE_EXPECTED_HOSTNAME &&
+      data.hostname !== process.env.TURNSTILE_EXPECTED_HOSTNAME)) {
       return { ok: false, enforced: true, reason: 'Human verification failed. Please retry.' };
     }
     return { ok: true, enforced: true };
@@ -102,7 +113,8 @@ async function verifyTurnstile(token, ip) {
 async function runUpstashPipeline(commands) {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
+  if (!url && !token) return null;
+  if (!url || !token) throw new Error('Redis configuration incomplete');
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4000);
@@ -117,25 +129,71 @@ async function runUpstashPipeline(commands) {
       body: JSON.stringify(commands)
     });
     if (!res.ok) throw new Error(`Upstash HTTP ${res.status}`);
-    return await res.json();
+    const results = await res.json();
+    if (!Array.isArray(results) || results.length !== commands.length ||
+        results.some((entry) => !entry || !Object.hasOwn(entry, 'result') || entry.error)) {
+      throw new Error('Invalid Redis response');
+    }
+    return results;
   } finally {
     clearTimeout(timer);
   }
 }
 
-function checkInMemoryFallback(key, limit, windowMs) {
+const maxKeys = 10000;
+
+function getMemoryEntry(key) {
   const now = Date.now();
-  const entries = (inMemoryBuckets.get(key) || []).filter((ts) => now - ts < windowMs);
-  entries.push(now);
-  inMemoryBuckets.set(key, entries);
-  return entries.length <= limit;
+  for (const [entryKey, entry] of inMemoryBuckets) {
+    if (entry.expiresAt <= now) inMemoryBuckets.delete(entryKey);
+  }
+  return inMemoryBuckets.get(key);
+}
+
+function setMemoryEntry(key, entry) {
+  if (!inMemoryBuckets.has(key) && inMemoryBuckets.size >= maxKeys) {
+    throw new Error('Memory quota storage full');
+  }
+  inMemoryBuckets.set(key, entry);
+}
+
+function checkInMemoryFallback(key, limit, windowMs) {
+  const entry = getMemoryEntry(key) || { count: 0, expiresAt: Date.now() + windowMs };
+  if (entry.count >= limit) return false;
+  setMemoryEntry(key, { ...entry, count: entry.count + 1 });
+  return true;
+}
+
+async function consumeChallenge({ nonce, expiresAt }) {
+  const key = `contact:challenge:${nonce}`;
+  const ttl = expiresAt - Date.now();
+  if (ttl <= 0) return false;
+  if (process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN) {
+    const [result] = await runUpstashPipeline([['SET', key, '1', 'PX', ttl, 'NX']]);
+    return result.result === 'OK';
+  }
+  if (getMemoryEntry(key)) return false;
+  setMemoryEntry(key, { expiresAt });
+  return true;
+}
+
+async function contactDedup(payload, delivered = false) {
+  const key = `contact:delivered:${sha256(payload)}`;
+  if (process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN) {
+    const [result] = await runUpstashPipeline([
+      delivered ? ['SET', key, '1', 'EX', 86400] : ['GET', key]
+    ]);
+    if (delivered && result.result !== 'OK') throw new Error('Dedup write failed');
+    return result.result !== null;
+  }
+  if (delivered) setMemoryEntry(key, { expiresAt: Date.now() + 86400000 });
+  return Boolean(getMemoryEntry(key));
 }
 
 async function enforceRateLimits({
   scope = 'contact',
   ip,
   email = '',
-  dedupPayload = '',
   ipLimit = 3,
   ipWindowSec = 600,
   emailLimit = 2,
@@ -144,96 +202,83 @@ async function enforceRateLimits({
 }) {
   const ipKey = `rl:${scope}:ip:${sha256(ip)}`;
   const emailKey = email ? `rl:${scope}:em:${sha256(email.toLowerCase())}` : null;
-  const dedupKey = dedupPayload ? `rl:${scope}:dup:${sha256(dedupPayload)}` : null;
   const today = new Date().toISOString().slice(0, 10);
   const dailyKey = `rl:${scope}:daily:${today}`;
 
-  const hasUpstash = Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
-  if (!hasUpstash) {
-    if (!checkInMemoryFallback(ipKey, ipLimit, ipWindowSec * 1000)) {
-      return { allowed: false, reason: 'Too many requests from your network. Please wait a few minutes.' };
-    }
-    if (emailKey && !checkInMemoryFallback(emailKey, emailLimit, emailWindowSec * 1000)) {
-      return { allowed: false, reason: 'Daily message limit reached for this email.' };
-    }
-    if (dedupKey && !checkInMemoryFallback(dedupKey, 1, 86400 * 1000)) {
-      return { allowed: false, reason: 'Duplicate message already received.' };
-    }
-    return { allowed: true, backend: 'memory' };
-  }
-
-  const commands = [
-    ['INCR', ipKey],
-    ['EXPIRE', ipKey, ipWindowSec, 'NX'],
-    ['INCR', dailyKey],
-    ['EXPIRE', dailyKey, 86400, 'NX']
-  ];
-  if (emailKey) {
-    commands.push(['INCR', emailKey], ['EXPIRE', emailKey, emailWindowSec, 'NX']);
-  }
-  if (dedupKey) {
-    commands.push(['SET', dedupKey, '1', 'EX', 86400, 'NX']);
-  }
-
+  const hasUpstash = Boolean(process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN);
   try {
+    if (!hasUpstash) {
+      if (!checkInMemoryFallback(ipKey, ipLimit, ipWindowSec * 1000)) {
+        return { allowed: false, reason: 'Too many requests from your network. Please wait a few minutes.' };
+      }
+      if (emailKey && !checkInMemoryFallback(emailKey, emailLimit, emailWindowSec * 1000)) {
+        return { allowed: false, reason: 'Daily message limit reached for this email.' };
+      }
+      if (!checkInMemoryFallback(dailyKey, dailyGlobalLimit, 86400000)) {
+        return { allowed: false, reason: 'Daily request limit reached.' };
+      }
+      return { allowed: true, backend: 'memory' };
+    }
+
+    const commands = [
+      ['INCR', ipKey],
+      ['EXPIRE', ipKey, ipWindowSec, 'NX'],
+      ['INCR', dailyKey],
+      ['EXPIRE', dailyKey, 86400, 'NX']
+    ];
+    if (emailKey) {
+      commands.push(['INCR', emailKey], ['EXPIRE', emailKey, emailWindowSec, 'NX']);
+    }
     const results = await runUpstashPipeline(commands);
-    const ipCount = Number(results[0]?.result || 0);
-    const dailyCount = Number(results[2]?.result || 0);
+    const ipCount = results[0].result;
+    const dailyCount = results[2].result;
+    if (![ipCount, dailyCount, ...(emailKey ? [results[4].result] : [])]
+      .every((count) => Number.isSafeInteger(count) && count > 0)) {
+      throw new Error('Invalid Redis quota count');
+    }
     if (ipCount > ipLimit) {
       return { allowed: false, reason: 'Too many requests. Please wait 10 minutes before trying again.' };
     }
     if (dailyCount > dailyGlobalLimit) {
       return { allowed: false, reason: 'Daily inquiry queue full. Please email ebnulhasanmahi001@gmail.com directly.' };
     }
-    let idx = 4;
     if (emailKey) {
-      const emailCount = Number(results[idx]?.result || 0);
-      idx += 2;
+      const emailCount = results[4].result;
       if (emailCount > emailLimit) {
         return { allowed: false, reason: 'Daily submission limit reached for this email address.' };
       }
     }
-    if (dedupKey) {
-      const dedupSet = results[idx]?.result;
-      if (dedupSet !== 'OK') {
-        return { allowed: false, reason: 'Identical message was already submitted recently.' };
-      }
-    }
     return { allowed: true, backend: 'upstash' };
-  } catch (err) {
-    console.error('Upstash rate limit error:', err.message);
-    if (!checkInMemoryFallback(ipKey, ipLimit, ipWindowSec * 1000)) {
-      return { allowed: false, reason: 'Too many requests. Please try again shortly.' };
-    }
-    return { allowed: true, backend: 'memory-fallback' };
+  } catch {
+    return { allowed: false, unavailable: true, reason: 'Rate limiting is temporarily unavailable.' };
   }
 }
 
 function isPrivateIpAddress(rawIp) {
-  let ip = String(rawIp).trim().toLowerCase();
-  if (ip.startsWith('::ffff:')) {
-    ip = ip.slice(7);
-  }
-
+  const ip = String(rawIp).trim().toLowerCase();
   if (net.isIPv4(ip)) {
-    const parts = ip.split('.').map(Number);
-    const [a, b] = parts;
-    if (a === 0 || a === 10 || a === 127) return true;
-    if (a === 169 && b === 254) return true;
-    if (a === 172 && b >= 16 && b <= 31) return true;
-    if (a === 192 && b === 168) return true;
-    if (a === 100 && b >= 64 && b <= 127) return true;
-    if (a >= 224) return true;
-    return false;
+    const [a, b, c] = ip.split('.').map(Number);
+    return a === 0 || a === 10 || a === 127 || a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && (b === 168 || (b === 0 && (c === 0 || c === 2)) ||
+        (b === 88 && c === 99))) ||
+      (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
+      (a === 203 && b === 0 && c === 113);
   }
 
-  if (net.isIPv6(ip)) {
-    if (ip === '::' || ip === '::1') return true;
-    if (ip.startsWith('fc') || ip.startsWith('fd')) return true; // ULA fc00::/7
-    if (ip.startsWith('fe80:') || ip.startsWith('fe8') || ip.startsWith('fe9') || ip.startsWith('fea') || ip.startsWith('feb')) {
-      return true;
+  if (net.isIPv6(ip) && !ip.includes('%')) {
+    const normalized = new URL(`http://[${ip}]/`).hostname.slice(1, -1);
+    const mapped = /^::ffff:([0-9a-f]+):([0-9a-f]+)$/.exec(normalized);
+    if (mapped) {
+      const [, high, low] = mapped.map((part) => Number.parseInt(part, 16));
+      return isPrivateIpAddress(`${high >> 8}.${high & 255}.${low >> 8}.${low & 255}`);
     }
-    return false;
+    const [first, second] = normalized.split(':').map((part) => Number.parseInt(part || '0', 16));
+    return (first & 0xe000) !== 0x2000 ||
+      (first === 0x2001 && (second < 0x200 || second === 0xdb8)) ||
+      first === 0x2002 || first === 0x3fff || first === 0x3ffe;
   }
 
   return true;
@@ -258,6 +303,7 @@ async function assertSafePublicHttpUrl(rawUrl) {
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
     throw new Error('Only http:// or https:// URLs are supported.');
   }
+  if (parsed.port) throw new Error('Only standard HTTP and HTTPS ports are supported.');
   if (parsed.username || parsed.password) {
     throw new Error('Embedded credentials in URL are not allowed.');
   }
@@ -277,7 +323,7 @@ async function assertSafePublicHttpUrl(rawUrl) {
     if (isPrivateIpAddress(bareHost)) {
       throw new Error('Private IP ranges cannot be scanned.');
     }
-    return parsed;
+    return { url: parsed, address: bareHost, family: net.isIP(bareHost) };
   }
 
   let records;
@@ -291,11 +337,74 @@ async function assertSafePublicHttpUrl(rawUrl) {
     throw new Error('Target domain resolves to a restricted network address.');
   }
 
-  return parsed;
+  return { url: parsed, address: records[0].address, family: net.isIP(records[0].address) };
+}
+
+function requestPinned({ url, address, family }, options = {}, timeoutMs = 5000) {
+  const transport = url.protocol === 'https:' ? https : http;
+  const hostname = url.hostname.replace(/^\[|\]$/g, '');
+  return new Promise((resolve, reject) => {
+    const startedAt = Date.now();
+    const request = transport.request(url, {
+      method: options.method || 'GET',
+      headers: { ...options.headers, Host: url.host, 'Accept-Encoding': 'identity' },
+      agent: false,
+      ...(transport === https && !net.isIP(hostname) ? { servername: hostname } : {}),
+      family,
+      lookup: (_host, lookupOptions, callback) => {
+        if (lookupOptions.all) callback(null, [{ address, family }]);
+        else callback(null, address, family);
+      }
+    });
+    let response;
+    const timer = setTimeout(() => {
+      const error = new Error('Target request timed out');
+      error.name = 'AbortError';
+      response?.destroy();
+      request.destroy(error);
+      reject(error);
+    }, timeoutMs);
+    const fail = (error) => {
+      clearTimeout(timer);
+      reject(error);
+    };
+    request.on('error', fail);
+    request.on('response', (incoming) => {
+      response = incoming;
+      const headerTime = Date.now() - startedAt;
+      const chunks = [];
+      let bytes = 0;
+      response.on('error', fail);
+      response.on('aborted', () => fail(new Error('Target response aborted')));
+      response.on('data', (chunk) => {
+        bytes += chunk.length;
+        if (bytes > 128 * 1024) {
+          fail(new Error('Target response exceeds 128 KiB'));
+          response.destroy();
+          request.destroy();
+          return;
+        }
+        chunks.push(chunk);
+      });
+      response.on('end', () => {
+        clearTimeout(timer);
+        resolve({
+          status: response.statusCode,
+          headers: new Headers(response.headers),
+          body: Buffer.concat(chunks).toString('utf8'),
+          headerTime
+        });
+      });
+    });
+    request.end();
+  });
 }
 
 module.exports = {
   assertSafePublicHttpUrl,
+  consumeChallenge,
+  contactDedup,
+  requestPinned,
   createChallengeToken,
   enforceRateLimits,
   getClientIp,

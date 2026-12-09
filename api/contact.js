@@ -1,5 +1,7 @@
 const {
     createChallengeToken,
+    consumeChallenge,
+    contactDedup,
     enforceRateLimits,
     getClientIp,
     verifyChallengeToken,
@@ -25,9 +27,9 @@ module.exports = async (request, response) => {
             return response.status(400).json({ error: "Missing challenge parameter." });
         }
         response.setHeader("Cache-Control", "no-store");
-        return response.status(200).json({
-            challengeToken: createChallengeToken()
-        });
+        const challengeToken = createChallengeToken();
+        if (!challengeToken) return response.status(503).json({ error: "Form security is unavailable." });
+        return response.status(200).json({ challengeToken });
     }
 
     if (request.method !== "POST") {
@@ -51,41 +53,40 @@ module.exports = async (request, response) => {
         return response.status(400).json({ error: "Unable to process this request." });
     }
 
-    // 2. Stateless HMAC timestamp challenge (>= 3s dwell time)
-    const challengeCheck = verifyChallengeToken(payload?.challengeToken);
-    if (!challengeCheck.ok) {
-        return response.status(400).json({ error: challengeCheck.reason });
-    }
-
-    // 3. Cloudflare Turnstile verification (enforced whenever TURNSTILE_SECRET_KEY is configured)
-    const clientIp = getClientIp(request);
-    const turnstileCheck = await verifyTurnstile(payload?.turnstileToken, clientIp);
-    if (!turnstileCheck.ok) {
-        return response.status(403).json({ error: turnstileCheck.reason });
-    }
-
-    // 4. Type validation
+    // Validate the submission before checking security tokens.
     if (![name, email, subject, message].every((value) => typeof value === "string")) {
         return response.status(400).json({ error: "All fields must be valid text." });
     }
 
-    // 5. Strip CR/LF to prevent header injection attacks
+    // Strip CR/LF to prevent header injection attacks
     const cleanName = name.replace(/[\r\n]+/g, " ").trim();
     const cleanEmail = email.replace(/[\r\n]+/g, " ").trim();
     const cleanSubject = subject.replace(/[\r\n]+/g, " ").trim();
+    if ([serviceTier, projectUrl].some((value) => value !== undefined && typeof value !== "string")) {
+        return response.status(400).json({ error: "Service tier and project URL must be valid text." });
+    }
     const cleanServiceTier = typeof serviceTier === "string"
-        ? serviceTier.replace(/[\r\n]+/g, " ").trim().slice(0, 120)
+        ? serviceTier.replace(/[\r\n]+/g, " ").trim()
         : "General Inquiry";
     const cleanProjectUrl = typeof projectUrl === "string"
-        ? projectUrl.replace(/[\r\n]+/g, " ").trim().slice(0, 300)
+        ? projectUrl.replace(/[\r\n]+/g, " ").trim()
         : "";
     const cleanMessage = message.trim();
 
-    if (cleanProjectUrl && !/^https?:\/\/\S+$/i.test(cleanProjectUrl)) {
-        return response.status(400).json({ error: "Project URL must start with http:// or https://." });
+    if (cleanServiceTier.length > 120 || cleanProjectUrl.length > 300) {
+        return response.status(400).json({ error: "Service tier or project URL is too long." });
+    }
+    if (cleanProjectUrl) {
+        try {
+            const parsed = new URL(cleanProjectUrl);
+            if (!/^https?:\/\/\S+$/i.test(cleanProjectUrl) || parsed.username || parsed.password) {
+                throw new Error("Invalid project URL");
+            }
+        } catch {
+            return response.status(400).json({ error: "Enter a valid HTTP or HTTPS project URL." });
+        }
     }
 
-    // 6. Length & format bounds
     if (cleanName.length < 2 || cleanName.length > 100) {
         return response.status(400).json({ error: "Name must be between 2 and 100 characters." });
     }
@@ -102,12 +103,33 @@ module.exports = async (request, response) => {
         return response.status(400).json({ error: "Message must be between 15 and 5000 characters." });
     }
 
-    // 7. Distributed rate limits + payload deduplication (Upstash Redis or memory fallback)
+    const challengeCheck = verifyChallengeToken(payload?.challengeToken);
+    if (!challengeCheck.ok) {
+        return response.status(challengeCheck.unavailable ? 503 : 400).json({ error: challengeCheck.reason });
+    }
+
+    const clientIp = getClientIp(request);
+    const turnstileCheck = await verifyTurnstile(payload?.turnstileToken, clientIp);
+    if (!turnstileCheck.ok) {
+        return response.status(turnstileCheck.unavailable ? 503 : 403).json({ error: turnstileCheck.reason });
+    }
+
+    const dedupPayload = `${cleanEmail.toLowerCase()}\n${cleanMessage}`;
+    try {
+        if (!await consumeChallenge(challengeCheck)) {
+            return response.status(400).json({ error: "Form security token expired or already used." });
+        }
+        if (await contactDedup(dedupPayload)) {
+            return response.status(429).json({ error: "Duplicate message already received." });
+        }
+    } catch {
+        return response.status(503).json({ error: "Form security storage is unavailable." });
+    }
+
     const rateCheck = await enforceRateLimits({
         scope: "contact",
         ip: clientIp,
         email: cleanEmail,
-        dedupPayload: `${cleanEmail.toLowerCase()}\n${cleanMessage}`,
         ipLimit: 3,
         ipWindowSec: 600,
         emailLimit: 2,
@@ -115,7 +137,7 @@ module.exports = async (request, response) => {
         dailyGlobalLimit: 25
     });
     if (!rateCheck.allowed) {
-        return response.status(429).json({ error: rateCheck.reason });
+        return response.status(rateCheck.unavailable ? 503 : 429).json({ error: rateCheck.reason });
     }
 
     const resendApiKey = process.env.RESEND_API_KEY;
@@ -141,7 +163,6 @@ module.exports = async (request, response) => {
         `Email:   ${cleanEmail}`,
         `Subject: ${cleanSubject}`,
         cleanProjectUrl ? `URL:     ${cleanProjectUrl}` : null,
-        `IP:      ${clientIp}`,
         `Date:    ${new Date().toISOString()}`,
         `--------------------------------------------------`,
         `Message:`,
@@ -159,12 +180,18 @@ module.exports = async (request, response) => {
                 signal: tgController.signal,
                 body: JSON.stringify({
                     chat_id: telegramChatId,
-                    text: textBody.slice(0, 3900)
+                    text: textBody.length > 3900
+                        ? textBody.slice(0, 3850).replace(/[\uD800-\uDBFF]$/, "") + "\n[Message truncated for Telegram]"
+                        : textBody
                 })
             });
-            return tgRes.ok;
+            if (!tgRes.ok) {
+                console.error("Telegram delivery status", tgRes.status);
+                return false;
+            }
+            return (await tgRes.json())?.ok === true;
         } catch (err) {
-            console.error("Telegram delivery error:", err.message);
+            console.error("Telegram delivery error:", err.name === "AbortError" ? "TIMEOUT" : "REQUEST_FAILED");
             return false;
         } finally {
             clearTimeout(tgTimer);
@@ -192,13 +219,12 @@ module.exports = async (request, response) => {
                 })
             });
             if (!resendResponse.ok) {
-                const errData = await resendResponse.text();
-                console.error("Resend API returned error:", resendResponse.status, errData);
+                console.error("Resend API returned error:", resendResponse.status);
                 return { ok: false, skipped: false };
             }
             return { ok: true, skipped: false };
         } catch (err) {
-            console.error("Resend delivery failure:", err.name === "AbortError" ? "Timeout after 8s" : err.message);
+            console.error("Resend delivery failure:", err.name === "AbortError" ? "TIMEOUT" : "REQUEST_FAILED");
             return { ok: false, skipped: false };
         } finally {
             clearTimeout(timeoutId);
@@ -208,6 +234,12 @@ module.exports = async (request, response) => {
     const [resendResult, telegramOk] = await Promise.all([deliverViaResend(), deliverViaTelegram()]);
 
     if (resendResult.ok || telegramOk) {
+        try {
+            await contactDedup(dedupPayload, true);
+        } catch {
+            console.error("Contact dedup storage code", "WRITE_FAILED");
+        }
+
         return response.status(200).json({
             success: true,
             message: "Thanks — your inquiry has been received. Expect a response within a few hours."

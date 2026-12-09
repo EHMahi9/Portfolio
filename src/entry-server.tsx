@@ -1,11 +1,8 @@
 import { renderToString } from 'react-dom/server';
-import { CaseStudyPage } from './components/case-study/CaseStudyPage';
-import { ResumePage } from './components/ResumePage';
+import { App } from './App';
 
-export function renderCaseStudy() {
-  return renderToString(<CaseStudyPage onBackToPortfolio={() => {}} />);
-}
+export { routeMetadata } from './App';
 
-export function renderResume() {
-  return renderToString(<ResumePage onBackToPortfolio={() => {}} />);
+export function renderRoute(path: string) {
+  return renderToString(<App initialPath={path} />);
 }

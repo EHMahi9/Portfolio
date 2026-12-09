@@ -5,42 +5,40 @@ export const PrivacySection: React.FC = () => {
     <section className="cs-section" id="privacy" aria-labelledby="privacy-heading">
       <div className="cs-container">
         <div className="cs-section-header">
-          <p className="cs-eyebrow">Data Architecture &amp; User Privacy</p>
+          <p className="cs-eyebrow">Data Architecture, Auth &amp; Privacy</p>
           <h2 id="privacy-heading" className="cs-section-title">
-            Anonymous-first design with local-only storage.
+            Anonymous public Health Info paired with hardened RBAC Study Mode.
           </h2>
           <p className="cs-section-sub">
-            Health inquiries represent exceptionally sensitive personal information.
-            The platform adopts a zero-retention posture on the server.
+            Health inquiries remain completely anonymous with zero account requirement, while Study Mode
+            uses isolated PostgreSQL 16 TLS credentials, JWT revocation, and no-store cache headers.
           </p>
         </div>
 
         {/* 3 Privacy Pillars */}
         <div className="cs-card-grid cs-card-grid-3">
           <div className="cs-card">
-            <span className="cs-pill cs-pill-secure">Anonymous-First</span>
-            <h3>No Account or Sign-Up</h3>
+            <span className="cs-pill cs-pill-secure">Anonymous-First Public Care</span>
+            <h3>Zero Sign-Up for Health Info</h3>
             <p>
-              Users can access the full clinical retrieval pipeline immediately.
-              No phone numbers, email addresses, names, or national ID verifications are required.
+              Anyone can query public NHS health guidance immediately with local browser thread storage and no account creation required.
             </p>
           </div>
 
           <div className="cs-card">
-            <span className="cs-pill cs-pill-secure">Client-Side Persistence</span>
-            <h3>Local Browser Storage</h3>
+            <span className="cs-pill cs-pill-secure">Hardened RBAC &amp; Quota</span>
+            <h3>PostgreSQL 16 TLS &amp; Atomic Ledger</h3>
             <p>
-              All past conversations, symptom threads, and clinical cards reside exclusively
-              in the user&rsquo;s browser <code>localStorage</code>. Data never syncs to a remote user database.
+              Study Mode stores strictly PBKDF2-SHA256 account hashes, <code>revoked_tokens</code>, and
+              versioned 5-turn Study entitlements via atomic SQL compare-and-swap—never leaking personal health logs into medical corpora.
             </p>
           </div>
 
           <div className="cs-card">
-            <span className="cs-pill cs-pill-secure">Stateless Backend</span>
-            <h3>Zero Cloud Conversation Logs</h3>
+            <span className="cs-pill cs-pill-secure">Zero-Cache API Hygiene</span>
+            <h3>No-Store Headers &amp; Data Separation</h3>
             <p>
-              The FastAPI backend receives queries strictly for stateless embedding and reranking.
-              Queries are evaluated in-memory and immediately discarded without database persistence.
+              Auth, Study, and Admin endpoints emit strict <code>Cache-Control: no-store</code>, HSTS, and sanitized error envelopes without exposing stack traces or UUIDs.
             </p>
           </div>
         </div>

@@ -23,21 +23,17 @@ export const LimitationsFutureSection: React.FC = () => {
             </div>
             <ul className="cs-list cs-list-warning">
               <li>
-                <strong>Curated Corpus Boundary:</strong> Clinical knowledge is restricted to the 14 verified
-                NHS England topics (119 chunks). Unindexed clinical queries receive out-of-scope notices.
+                <strong>Curated Corpus Boundaries:</strong> Free Health Info is restricted to 14 verified NHS England
+                topics (119 chunks), and Study Mode is bounded to 7,962 Ward Notes &amp; Bailey &amp; Love chunks. Out-of-corpus queries abstain at 0 credit cost.
               </li>
               <li>
-                <strong>English Source Passages:</strong> While queries in Bangla and Banglish are mapped
-                semantically, the underlying NHS guidance excerpts are rendered in their certified English text
-                to prevent translation drift or clinical mistranslation.
+                <strong>Preserved Source Provenance:</strong> Bangla &amp; Banglish queries trigger multilingual retrieval, while cited NHS/surgical excerpts remain clearly labeled so source wording is never distorted.
               </li>
               <li>
-                <strong>Generative Output Disabled:</strong> Synthesized conversational answers are intentionally
-                turned off. Users read exact excerpts rather than summarized prose.
+                <strong>Generative Output Intentionally Disabled:</strong> Unconstrained external LLM generation remains turned off in production to prevent dosage fabrication or hallucinated diagnoses.
               </li>
               <li>
-                <strong>Educational Prototype:</strong> The application is a technology demonstrator. It is not an
-                Electronic Health Record (EHR) and never substitutes for examination by a licensed physician.
+                <strong>Self-Hosted Quick Tunnel Caveat &amp; Clinical Scope:</strong> Live inference &amp; voice run on self-hosted Docker + Quick Tunnel (`trycloudflare.com`, pending permanent Named Tunnel). Not an EHR or physician substitute.
               </li>
             </ul>
           </div>
@@ -46,24 +42,20 @@ export const LimitationsFutureSection: React.FC = () => {
           <div className="cs-card cs-card-future">
             <div className="cs-card-header">
               <span className="cs-card-badge info">Planned Roadmap</span>
-              <h3>Future Directions <small>(Not Current)</small></h3>
+              <h3>Future Directions <small>(Next Phase)</small></h3>
             </div>
             <ul className="cs-list cs-list-info">
               <li>
-                <strong>Optional Authentication:</strong> Optional user sign-in to support persistent health logs
-                without compromising the anonymous-first default.
+                <strong>Permanent Edge Tunneling:</strong> Migrating Cloudflare Quick Tunnel ingress to a fixed Cloudflare Named Tunnel / custom API hostname.
               </li>
               <li>
-                <strong>End-to-End Encrypted Cloud Backup:</strong> User-controlled zero-knowledge backup for
-                conversation history across multiple devices.
+                <strong>Payment Gateway Integration:</strong> Upgrading Study Mode manual voucher / subscriber grants into automated Stripe or SSLCommerz checkout webhooks.
               </li>
               <li>
-                <strong>Expanded Source Governance:</strong> Ingestion of certified localized Bangladesh health
-                guidance (DGHS protocols) vetted by clinical advisory panels.
+                <strong>Expanded Source Governance:</strong> Ingestion of certified Bangladesh public health guidance (DGHS protocols) vetted by clinical reviewers.
               </li>
               <li>
-                <strong>Strictly Constrained Generation:</strong> Investigating constrained decoders that can synthesize
-                Bangla summaries exclusively utilizing extracted tokens from retrieved evidence.
+                <strong>Dedicated GPU Voice Streaming:</strong> Scaling concurrent IndicF5 &amp; OpenVoiceV2 inference for sub-second multilingual audio playback.
               </li>
             </ul>
           </div>
