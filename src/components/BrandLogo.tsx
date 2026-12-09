@@ -37,7 +37,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         fill="var(--accent, #19d9e6)"
         d="m302 16 30 32-30 32h-16l30-32-30-32Z"
       />
-      <rect x="276" y="66" width="12" height="14" rx="1" fill="var(--accent, #19d9e6)" />
+      <rect x="276" y="66" width="12" height="14" rx="1" fill="var(--accent, #19d9e6)">
+        <animate
+          attributeName="opacity"
+          values="1;1;0;0;1"
+          keyTimes="0;0.48;0.5;0.98;1"
+          dur="1.2s"
+          repeatCount="indefinite"
+        />
+      </rect>
     </svg>
   );
 };
