@@ -210,12 +210,14 @@ body {
 
 :root {
     --drawer-surface: #091124;
+    --drawer-backdrop: rgba(4, 9, 20, 0.88);
     --status-surface: #112b28;
     --status-accent: #6ee7b7;
 }
 
 html[data-theme="light"] {
     --drawer-surface: #f8fcff;
+    --drawer-backdrop: rgba(15, 23, 42, 0.58);
     --status-surface: #e5f6ed;
     --status-accent: #086246;
 }
@@ -2016,7 +2018,10 @@ ul {
         display: block;
         position: fixed;
         inset: var(--header-height) 0 0;
-        background: rgba(4, 9, 20, 0.38);
+        z-index: 1001;
+        background: var(--drawer-backdrop);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
     }
 
     .site-nav {
@@ -2028,16 +2033,18 @@ ul {
         top: calc(var(--header-height) + 10px);
         right: 14px;
         left: 14px;
+        z-index: 1002;
         display: grid;
         gap: 4px;
-        padding: 10px;
+        padding: 12px;
         border-color: var(--line-strong);
         background: var(--drawer-surface);
+        background-color: var(--drawer-surface);
         box-shadow: var(--shadow-md);
         opacity: 0;
         pointer-events: none;
-        transform: translateY(-8px);
-        transition: opacity var(--transition), transform var(--transition);
+        transform: translateY(-6px);
+        transition: transform 140ms ease;
     }
 
     .site-nav.is-open {
