@@ -136,7 +136,7 @@ export const RiskSnapshot: React.FC = () => {
           serviceTier: 'Web App & Launch Sprint ($250-$550)',
           projectUrl: report.targetUrl,
           subject: `Cleanup & Hardening Quote for ${host} (Risk ${report.riskScore}/100)`,
-          message: `Ran 60-Second Risk Snapshot on ${report.targetUrl}\nScore: ${report.riskScore}/100 (${report.riskGrade}) · TTFB: ${report.ttfbMs}ms\n\nFlagged items:\n${findingsSummary}\n\nPlease review our brief/repo and let us know what can be cleaned up cleanly.`
+          message: `Ran 60-Second Risk Snapshot on ${report.targetUrl}\nScore: ${report.riskScore}/100 (${report.riskGrade}) · TTFB: ${report.ttfbMs}ms\n\nFlagged items:\n${findingsSummary}\n\nPlease review the flagged items and let us know what you would prioritize.`
         }
       })
     );

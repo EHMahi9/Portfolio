@@ -1,15 +1,13 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ResumeModal } from './ResumeModal';
 
 export const Hero: React.FC = () => {
   const originalName = 'Ebnul Hasan Mahi';
   const words = ['Ebnul', 'Hasan', 'Mahi'];
   const [displayChars, setDisplayChars] = useState<string[]>(originalName.split(''));
   const [isGlitching, setIsGlitching] = useState(false);
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const glitchIntervalRef = useRef<number | null>(null);
 
-  // 1. Subtle, Professional Character Decryption Effect with Subpixel-Stable Slots
+  // Subtle, Professional Character Decryption Effect with Subpixel-Stable Slots
   const triggerDecryption = useCallback(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
@@ -66,25 +64,6 @@ export const Hero: React.FC = () => {
       if (glitchIntervalRef.current) clearInterval(glitchIntervalRef.current);
     };
   }, [triggerDecryption]);
-
-  // 2. Rotating Role Title every 2.8 seconds
-  const roles = [
-    'Full-Stack & AI Systems Engineer',
-    'Next.js, React & FastAPI Developer',
-    'Clinical & Surgical AI Systems Engineer'
-  ];
-  const [roleIndex, setRoleIndex] = useState(0);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 2800);
-
-    return () => clearInterval(interval);
-  }, [roles.length]);
 
   return (
     <section className="hero section-pad" id="home" aria-labelledby="hero-title">
@@ -155,49 +134,26 @@ export const Hero: React.FC = () => {
           </div>
 
           <p className="hero-role" id="heroRole">
-            {roles[roleIndex]}
+            Full-Stack &amp; AI Systems Engineer
           </p>
 
           <p className="hero-lead">
-            Evidence-backed full-stack web applications, clinical healthcare platforms, and AI document/retrieval
-            systems using TypeScript, Next.js, React, FastAPI, and PostgreSQL—verified with automated test suites.
+            TypeScript, Next.js/React, Python/FastAPI, PostgreSQL &amp; test-verified AI systems.
           </p>
 
           <div className="hero-actions">
-            <a className="button button-primary" href="#services">
-              Services &amp; Scoped Builds
-            </a>
-            <a className="button button-secondary" href="#projects">
+            <a className="button button-primary" href="#projects">
               Explore Systems
             </a>
-            <button
-              type="button"
-              className="button button-ghost"
-              onClick={() => setIsResumeModalOpen(true)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
-              Quick Resume
-            </button>
-            <a
-              className="button button-ghost"
-              href="/resume"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Open full-page printable resume"
-            >
-              Full Resume ↗
+            <a className="button button-secondary" href="#contact">
+              Discuss a Project
             </a>
           </div>
 
           <nav className="social-row" aria-label="Social links">
             <span className="social-row-label">Connect:</span>
             <a
+              className="social-link"
               href="https://github.com/EHMahi9"
               target="_blank"
               rel="noopener noreferrer"
@@ -207,6 +163,7 @@ export const Hero: React.FC = () => {
             </a>
             <span className="social-separator" aria-hidden="true">/</span>
             <a
+              className="social-link"
               href="https://www.linkedin.com/in/ebnul-hasan-mahi/"
               target="_blank"
               rel="noopener noreferrer"
@@ -215,16 +172,15 @@ export const Hero: React.FC = () => {
               LinkedIn
             </a>
             <span className="social-separator" aria-hidden="true">/</span>
-            <a href="mailto:ebnulhasanmahi001@gmail.com" aria-label="Email Ebnul Hasan Mahi">
+            <a className="social-link" href="mailto:ebnulhasanmahi001@gmail.com" aria-label="Email Ebnul Hasan Mahi">
               Email
             </a>
           </nav>
         </div>
 
-        {/* Right Column: Visual Portrait & Focus Card */}
+        {/* Right Column: Framed Portrait Card + Live Availability Status Chip */}
         <aside className="hero-visual" aria-label="Profile summary">
-          {/* Portrait Asset */}
-          <div className="portrait-block">
+          <div className="portrait-block" style={{ position: 'relative' }}>
             <img
               src="/assets/images/optimized/portrait.webp"
               width="700"
@@ -234,41 +190,47 @@ export const Hero: React.FC = () => {
               loading="eager"
               {...{ fetchpriority: 'high' }}
             />
-          </div>
-
-          {/* Current Focus Card */}
-          <div className="hero-card" data-tilt>
-            <div className="card-kicker-row">
-              <span className="card-kicker">Current focus</span>
-              <span className="focus-badge" aria-hidden="true">
-                <span className="focus-dot"></span>
-                Active
+            <div
+              style={{
+                position: 'absolute',
+                bottom: '16px',
+                left: '16px',
+                right: '16px',
+                background: 'rgba(15, 23, 42, 0.85)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '12px',
+                padding: '10px 14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px'
+              }}
+            >
+              <span
+                style={{
+                  width: '8px',
+                  height: '8px',
+                  borderRadius: '50%',
+                  background: '#22c55e',
+                  boxShadow: '0 0 8px rgba(34, 197, 94, 0.6)',
+                  flexShrink: 0
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono, monospace)',
+                  fontSize: '0.78rem',
+                  color: '#f8fafc',
+                  fontWeight: 500,
+                  letterSpacing: '0.02em'
+                }}
+              >
+                Available for Full-Stack &amp; AI Roles
               </span>
             </div>
-
-            <h3 className="hero-card-title">
-              Full-stack web apps, turnkey clinic systems, and test-verified AI tooling.
-            </h3>
-
-            <dl className="signal-list">
-              <div>
-                <dt>Core Stack</dt>
-                <dd>TypeScript, Next.js, React, FastAPI (Python), PostgreSQL, Docker</dd>
-              </div>
-              <div>
-                <dt>Verification &amp; AI</dt>
-                <dd>Automated Test Harnesses, Hybrid RAG Guardrails, ONNX Optimization</dd>
-              </div>
-              <div>
-                <dt>Focus Areas</dt>
-                <dd>Software Engineering Roles, Clinic B2B Setups &amp; Scoped MVP Sprints</dd>
-              </div>
-            </dl>
           </div>
         </aside>
       </div>
-
-      <ResumeModal isOpen={isResumeModalOpen} onClose={() => setIsResumeModalOpen(false)} />
     </section>
   );
 };

@@ -7,12 +7,14 @@ export const Footer: React.FC = () => {
   return (
     <footer className="site-footer">
       <div className="container footer-layout">
-        {/* Brand & Short Bio */}
+        {/* Brand & Mark */}
         <div>
           <a className="brand" href="#home" aria-label="EHM Home">
             <BrandLogo className="site-logo" width={136} height={38} />
           </a>
-          <p>AI Systems, Reliability &amp; Full-Stack Engineer — Dhaka, Bangladesh.</p>
+          <p className="mono-label" style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '4px' }}>
+            Dhaka, Bangladesh
+          </p>
         </div>
 
         {/* Footer Navigation Links */}

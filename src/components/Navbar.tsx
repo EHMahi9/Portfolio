@@ -14,10 +14,10 @@ interface NavItem {
 // Static navigation list placed outside component so it is not re-created on every render
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'services', label: 'Services', href: '#services' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'about', label: 'About', href: '#about' },
   { id: 'contact', label: 'Contact', href: '#contact' }
 ];
 
@@ -36,16 +36,22 @@ export const Navbar: React.FC = () => {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Helper to close mobile menu
-  const closeMenu = () => setIsMenuOpen(false);
+  const closeMenu = () => {
+    if (menuButtonRef.current?.getClientRects().length) {
+      menuButtonRef.current.focus({ preventScroll: true });
+    }
+    document.body.classList.remove('nav-open');
+    setIsMenuOpen(false);
+  };
 
-  // Helper to toggle mobile menu using functional updater to avoid stale state
-  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  // Toggle the drawer while preserving focus on close.
+  const toggleMenu = () => isMenuOpen ? closeMenu() : setIsMenuOpen(true);
 
   // Update HTML meta tag for mobile browser address bar color
   const updateMetaThemeColor = (currentTheme: Theme) => {
     const meta = document.querySelector<HTMLMetaElement>("meta[name='theme-color']");
     if (meta) {
-      meta.setAttribute('content', currentTheme === 'light' ? '#d9efff' : '#071a3d');
+      meta.setAttribute('content', currentTheme === 'light' ? '#f8fcff' : '#060913');
     }
   };
 
@@ -84,54 +90,32 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Locks body scroll while mobile drawer is open by toggling a CSS class on <body>
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.classList.add('nav-open');
-    } else {
-      document.body.classList.remove('nav-open');
-    }
-
-    // Always clean up class if component unmounts while menu is open
-    return () => document.body.classList.remove('nav-open');
-  }, [isMenuOpen]);
-
-  // Keyboard accessibility: close drawer when user presses Escape
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeMenu();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  // Closes drawer on clicks outside both the navigation panel and hamburger button
   useEffect(() => {
     if (!isMenuOpen) return;
 
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as Node;
-      const isInsideNav = navRef.current?.contains(target);
-      const isInsideButton = menuButtonRef.current?.contains(target);
+    const body = document.body;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    body.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+    body.classList.add('nav-open');
+    navRef.current?.querySelector('a')?.focus({ preventScroll: true });
 
-      // If click is outside both elements, close the menu
-      if (!isInsideNav && !isInsideButton) {
-        closeMenu();
-      }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMenu();
     };
 
-    document.addEventListener('click', handleClickOutside);
-    return () => document.removeEventListener('click', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      body.classList.remove('nav-open');
+      body.style.removeProperty('--scrollbar-width');
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isMenuOpen]);
 
   // Window resize: auto-close mobile drawer when viewport widens past 860px desktop breakpoint
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 860) {
-        closeMenu();
+      if (!window.matchMedia("(max-width: 860px)").matches) {
+        setIsMenuOpen(false);
       }
     };
 
@@ -166,10 +150,11 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`} data-header>
+      {isMenuOpen && <div className="nav-backdrop" aria-hidden="true" onClick={closeMenu} />}
       <div className="container header-layout">
         {/* Brand Logo */}
         <a className="brand" href="#home" aria-label="EHM Home">
-          <BrandLogo className="site-logo" width={136} height={38} />
+          <BrandLogo />
         </a>
 
         {/* Primary Navigation Drawer */}
@@ -184,11 +169,12 @@ export const Navbar: React.FC = () => {
               key={item.id}
               href={item.href}
               className={activeSection === item.id ? 'is-active' : ''}
-              onClick={closeMenu}
+              onClick={() => { if (isMenuOpen) closeMenu(); }}
             >
               {item.label}
             </a>
           ))}
+          <a className="drawer-resume" href="/resume" onClick={closeMenu}>Resume</a>
         </nav>
 
         {/* Header Actions */}

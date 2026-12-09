@@ -42,17 +42,8 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ onBackToPortfolio 
         </p>
 
         {/* Status line directly under title/headline */}
-        <p className="cs-hero-status-line" style={{
-          fontSize: '1rem',
-          lineHeight: 1.6,
-          color: 'var(--text-secondary, #cbd5e1)',
-          background: 'rgba(16, 185, 129, 0.08)',
-          borderLeft: '4px solid #10b981',
-          padding: '0.85rem 1.15rem',
-          borderRadius: '6px',
-          margin: '1.25rem 0'
-        }}>
-          <strong>Live in hybrid production:</strong> Frontend hosted on Vercel (<a href="https://drmomenul.vercel.app/" target="_blank" rel="noopener noreferrer" style={{ color: '#34d399', textDecoration: 'underline' }}>drmomenul.vercel.app</a>) paired with a hardened self-hosted Dockerized FastAPI inference node, PostgreSQL 16 TLS database, Nginx real-IP edge gateway, and an OpenVoiceV2 / IndicF5 neural voice tribute sidecar.
+        <p className="cs-hero-status-line">
+          <strong>Live in hybrid production:</strong> Frontend hosted on Vercel (<a href="https://drmomenul.vercel.app/" target="_blank" rel="noopener noreferrer">drmomenul.vercel.app</a>) paired with a hardened self-hosted Dockerized FastAPI inference node, PostgreSQL 16 TLS database, Nginx real-IP edge gateway, and an OpenVoiceV2 / IndicF5 neural voice tribute sidecar.
         </p>
 
         {/* Supporting Description */}
@@ -95,6 +86,15 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ onBackToPortfolio 
             &larr; Back to Selected Work
           </button>
         </div>
+
+        <nav className="cs-jump-links" aria-label="Case study sections">
+          <a href="#demo">Demo</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#retrieval-ml">RAG</a>
+          <a href="#safety">Safety</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#tech-stack">Stack</a>
+        </nav>
 
         {/* Quick Facts Grid */}
         <div className="cs-quick-specs">

@@ -5,26 +5,17 @@ export const Process: React.FC = () => {
     {
       num: '01',
       title: 'Understand',
-      description:
-        'Clarify the user, constraints, core flows, and the data the system needs to manage.'
+      description: 'Clarify constraints, core flows, and system requirements.'
     },
     {
       num: '02',
-      title: 'Design',
-      description:
-        'Sketch the interface, API shape, database model, and technical boundaries before implementation.'
+      title: 'Build',
+      description: 'Write modular code with focused components and robust APIs.'
     },
     {
       num: '03',
-      title: 'Build',
-      description:
-        'Write modular, readable code with focused components, routes, services, and validation.'
-    },
-    {
-      num: '04',
       title: 'Verify',
-      description:
-        'Test real flows, check responsiveness, improve accessibility, and reduce friction.'
+      description: 'Test workflows, ensure accessibility, and validate results.'
     }
   ];
 
@@ -37,7 +28,7 @@ export const Process: React.FC = () => {
           <h2 id="process-title">How I move from idea to working software.</h2>
         </div>
 
-        {/* 4-Step Process Grid */}
+        {/* 3-Step Process Grid */}
         <div className="process-grid">
           {steps.map((step) => (
             <article key={step.num} data-tilt>

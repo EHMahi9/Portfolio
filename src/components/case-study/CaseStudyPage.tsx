@@ -11,6 +11,7 @@ import { EngineeringChallenge } from './EngineeringChallenge';
 import { TechStackSection } from './TechStackSection';
 import { LimitationsFutureSection } from './LimitationsFutureSection';
 import { CaseStudyLinks } from './CaseStudyLinks';
+import { BrandLogo } from '../BrandLogo';
 import { Footer } from '../Footer';
 
 interface CaseStudyPageProps {
@@ -33,7 +34,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ onBackToPortfolio 
     localStorage.setItem('mahi-portfolio-theme', nextTheme);
     const meta = document.querySelector<HTMLMetaElement>("meta[name='theme-color']");
     if (meta) {
-      meta.setAttribute('content', nextTheme === 'light' ? '#d9efff' : '#071a3d');
+      meta.setAttribute('content', nextTheme === 'light' ? '#f8fcff' : '#060913');
     }
   };
 
@@ -49,8 +50,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ onBackToPortfolio 
               className="cs-nav-home-btn"
               aria-label="Return to portfolio homepage"
             >
-              <span className="brand-dot" aria-hidden="true" />
-              <strong>Ebnul Hasan Mahi</strong>
+              <BrandLogo compact />
             </button>
             <span className="cs-nav-sep" aria-hidden="true">/</span>
             <span className="cs-nav-title">Flagship Case Study</span>

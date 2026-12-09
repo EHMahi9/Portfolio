@@ -1,6 +1,50 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Project } from '../types/project';
+
+export function usePortfolioDialog(isOpen: boolean) {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!isOpen || !element) return;
+
+    const opener = document.activeElement;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    element.showModal();
+    root.style.overflow = 'hidden';
+
+    return () => {
+      element.close();
+      root.style.overflow = previousOverflow;
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
+
+  return dialog;
+}
+
+export function trapDialogFocus(event: React.KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== 'Tab') return;
+
+  const controls = [...event.currentTarget.querySelectorAll<HTMLElement>(
+    'a[href], button, input, select, textarea, [tabindex]'
+  )].filter((element) =>
+    element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible"
+  );
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
+  }
+}
 
 interface ProjectDetailsModalProps {
   project: Project;
@@ -8,33 +52,20 @@ interface ProjectDetailsModalProps {
 }
 
 export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onClose }) => {
-  // Close on Escape key press
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
-  // Lock both body and html scroll while modal is active (prevents mobile/touch background scroll bleed)
-  useEffect(() => {
-    const originalBodyOverflow = document.body.style.overflow;
-    const originalHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = originalBodyOverflow;
-      document.documentElement.style.overflow = originalHtmlOverflow;
-    };
-  }, []);
+  const dialog = usePortfolioDialog(true);
 
   const modalContent = (
-    <div
+    <dialog
+      ref={dialog}
       className="project-modal-backdrop"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={trapDialogFocus}
       aria-labelledby="modal-title"
     >
       <div
@@ -153,7 +184,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ projec
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 
   return typeof document !== 'undefined'

@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EHM">
-    <rect width="64" height="64" rx="14" fill="#090907"/>
-    <rect x="5" y="5" width="54" height="54" rx="12" fill="#151611" stroke="#62d9c9" stroke-width="2"/>
-    <text x="32" y="39" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#f7f4ea">EHM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="EHM" color="#f5fbff">
+  <rect width="96" height="96" rx="20" fill="#060913"/>
+  <g transform="translate(3 28) scale(.265 .42)">
+    <path fill="#19d9e6" style="fill:var(--accent, #19d9e6)" d="M38 16 8 48l30 32h16L24 48l30-32Z"/>
+    <path fill="currentColor" d="M70 17h49v14H87v12h28v14H87v13h32v10H70Zm62 0h17v25h25V17h17v63h-17V57h-25v23h-17Zm72 0h21l14 29 14-29h17v63h-15V45l-13 27h-10l-13-27v35h-16Z"/>
+    <path fill="#19d9e6" style="fill:var(--accent, #19d9e6)" d="m302 16 30 32-30 32h-16l30-32-30-32Z"/>
+    <rect x="276" y="66" width="12" height="14" rx="1" fill="#19d9e6" style="fill:var(--accent, #19d9e6)"/>
+  </g>
 </svg>

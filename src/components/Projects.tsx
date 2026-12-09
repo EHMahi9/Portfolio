@@ -8,15 +8,11 @@ export const Projects: React.FC = () => {
       <div className="container">
         {/* Section Heading */}
         <div className="section-heading projects-heading">
-          <p className="eyebrow">Top 3 Flagship Systems</p>
-          <h2 id="projects-title">Focused proof built like real products.</h2>
-          <p>
-            Three core engineering systems spanning healthcare scheduling SaaS, deterministic RAG
-            clinical safety, and guarded multi-model automation.
-          </p>
+          <p className="eyebrow">Top Systems</p>
+          <h2 id="projects-title">Production proof built like real products.</h2>
         </div>
 
-        {/* Primary Project Showcase Stack (01 to 03) */}
+        {/* Primary Project Showcase Stack */}
         <div className="project-stack">
           {projectsData.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
@@ -29,9 +25,6 @@ export const Projects: React.FC = () => {
             <div className="other-work-header">
               <p className="eyebrow">Other work</p>
               <h3 className="other-work-title">Additional systems &amp; prototypes</h3>
-              <p className="other-work-sub">
-                Earlier applications and exploratory tools built with modular backends and real-time feeds.
-              </p>
             </div>
 
             <div className="project-stack other-work-stack">

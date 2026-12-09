@@ -14,22 +14,58 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   // Format project number e.g. "01", "02"
   const projectNumber = index !== undefined ? String(index + 1).padStart(2, '0') : null;
 
-  // Selected screenshot source, alt, and label
-  const screenshots = project.screenshots && project.screenshots.length > 0
+  // Selected screenshot source, alt, and label with shortened cleaner labels
+  const rawScreenshots = project.screenshots && project.screenshots.length > 0
     ? project.screenshots
     : project.image
     ? [{ src: project.image, alt: project.imageAlt || project.title, label: 'Primary' }]
     : [];
 
+  const shortLabelMap: Record<string, string> = {
+    'Portal Login': 'Login',
+    'Command Dashboard': 'Command',
+    'Monthly Calendar': 'Calendar',
+    'Health Info & Voice': 'Live UI',
+    'Study & Specs': 'Specs',
+    'Modern Council': 'Council',
+    'Developer Cockpit': 'Cockpit',
+    'Energy Status': 'Energy',
+    'Solar Estimator': 'Solar',
+    'Academic Workspace': 'Workspace',
+    'Bengali & KaTeX Fidelity': 'Fidelity'
+  };
+
+  const screenshots = rawScreenshots.map(shot => ({
+    ...shot,
+    label: shortLabelMap[shot.label] || shot.label
+  }));
+
   const currentScreenshot = screenshots[activeImageIndex] || screenshots[0];
 
-  // Label for primary action button ("Try now" vs "Live demo" vs "Demo pending")
+  // Label for primary action button
   const getActionLabel = () => {
     if (project.isDemoDisabled) return 'Demo pending';
     if (project.id === 'proj-noboghat') {
       return 'Try now';
     }
-    return 'Live demo';
+    return project.demoUrl ? 'Live App' : 'Details';
+  };
+
+  // Keyboard navigation for tablist (WAI-ARIA roving tabIndex + ArrowLeft / ArrowRight)
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+    if (screenshots.length <= 1) return;
+    let nextIndex = currentIndex;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextIndex = (currentIndex + 1) % screenshots.length;
+      setActiveImageIndex(nextIndex);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      nextIndex = (currentIndex - 1 + screenshots.length) % screenshots.length;
+      setActiveImageIndex(nextIndex);
+    }
+    const targetButton = document.getElementById(`tab-${project.id}-${nextIndex}`);
+    targetButton?.focus();
   };
 
   return (
@@ -60,7 +96,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             )}
           </div>
 
-          {/* User-controlled screenshot switcher (strictly manual, no auto-movement) */}
+          {/* User-controlled screenshot switcher with roving tabIndex and Arrow keys */}
           {screenshots.length > 1 && (
             <div
               className="mockup-controls"
@@ -72,12 +108,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 return (
                   <button
                     key={shot.src}
+                    id={`tab-${project.id}-${idx}`}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    tabIndex={isSelected ? 0 : -1}
                     aria-label={`View screenshot ${idx + 1}: ${shot.label}`}
                     className={`mockup-tab-btn ${isSelected ? 'is-active' : ''}`}
                     onClick={() => setActiveImageIndex(idx)}
+                    onKeyDown={(e) => handleKeyDown(e, idx)}
                   >
                     <span className="mockup-tab-dot" aria-hidden="true" />
                     <span>{shot.label}</span>
@@ -88,7 +127,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           )}
         </figure>
 
-      {/* Content Column — Concise Homepage Card Structure */}
+      {/* Content Column */}
       <div className="project-content">
         <div className="project-topline">
           <div className="topline-meta">
@@ -132,7 +171,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         )}
 
         <div className="tag-list">
-          {project.technologies.map((tech, i) => (
+          {project.technologies.slice(0, 4).map((tech, i) => (
             <span key={i}>{tech}</span>
           ))}
         </div>
@@ -167,26 +206,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 {getActionLabel()}
               </a>
             )
-          ) : null}
+          ) : (
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => setShowDetailsModal(true)}
+            >
+              Details
+            </button>
+          )}
 
-          <button
-            type="button"
-            className="button button-secondary button-details"
-            onClick={() => setShowDetailsModal(true)}
-          >
-            View Details
-          </button>
-
-          <a
-            className="button button-secondary"
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-
-          {project.caseStudyUrl && (
+          {project.caseStudyUrl ? (
             project.caseStudyUrl.startsWith('/') ? (
               <a
                 className="button button-secondary button-case-study"
@@ -198,7 +228,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
-                Architecture &amp; Specs
+                Case Study
               </a>
             ) : (
               <a
@@ -207,9 +237,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Architecture &amp; Specs
+                Case Study
               </a>
             )
+          ) : (
+            <button
+              type="button"
+              className="button button-secondary button-details"
+              onClick={() => setShowDetailsModal(true)}
+            >
+              Details
+            </button>
           )}
         </div>
       </div>

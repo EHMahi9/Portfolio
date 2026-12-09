@@ -135,8 +135,8 @@ export const Contact: React.FC = () => {
         ...prev,
         serviceTier: detail.serviceTier || prev.serviceTier,
         projectUrl: detail.projectUrl ?? prev.projectUrl,
-        subject: detail.subject || prev.subject,
-        message: detail.message || prev.message
+        subject: prev.subject.trim() ? prev.subject : (detail.subject || prev.subject),
+        message: prev.message.trim() ? prev.message : (detail.message || prev.message)
       }));
       setErrors({});
     };

@@ -71,6 +71,9 @@ export const App: React.FC<{ initialPath?: string }> = ({ initialPath }) => {
     const meta = isCaseStudy ? routeMetadata[caseStudyPath] : isResume ? routeMetadata['/resume']
       : isHome ? routeMetadata['/'] : metadata(currentPath, 'Page not found | Ebnul Hasan Mahi', 'The requested page could not be found.');
     document.title = meta.title;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content', document.documentElement.dataset.theme === 'light' ? '#f8fcff' : '#060913'
+    );
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);
     const tags = {
       'meta[name="description"]': meta.description,
@@ -219,11 +222,11 @@ export const App: React.FC<{ initialPath?: string }> = ({ initialPath }) => {
           <main id="main">
             <Hero />
             <StatsBand />
-            <About />
-            <Skills />
             <Projects />
-            <RiskSnapshot />
             <OfferLadder />
+            <Skills />
+            <About />
+            <RiskSnapshot />
             <Process />
             <Education />
             <Contact />
@@ -245,6 +248,7 @@ export const App: React.FC<{ initialPath?: string }> = ({ initialPath }) => {
         className={`back-to-top ${showBackToTop ? 'is-visible' : ''}`}
         type="button"
         aria-label="Back to top"
+        tabIndex={showBackToTop ? 0 : -1}
         onClick={scrollToTop}
       >
         Top
